@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, X, ArrowRight } from 'lucide-react';
 import type { Language } from '@/lib/schemas';
 import type { SearchDocument } from '@/lib/content';
+import { trackSearchInteraction } from '@/lib/analytics';
 
 interface SearchBarProps {
   items: SearchDocument[];
@@ -28,6 +29,20 @@ export function SearchBar({ items, language, compact = false }: SearchBarProps) 
       .sort((a, b) => (a.language === language ? -1 : 1) - (b.language === language ? -1 : 1));
     return prioritized.slice(0, 6);
   }, [items, query, language]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
+    const timer = window.setTimeout(() => {
+      trackSearchInteraction({
+        action: 'query',
+        language,
+        searchTermLength: trimmed.length,
+        resultsCount: results.length,
+      });
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [query, results.length, language]);
 
   const placeholder =
     language === 'hi'
@@ -103,6 +118,13 @@ export function SearchBar({ items, language, compact = false }: SearchBarProps) 
                   <Link
                     href={item.href}
                     onClick={() => {
+                      trackSearchInteraction({
+                        action: 'result_click',
+                        language,
+                        searchTermLength: query.trim().length,
+                        resultsCount: results.length,
+                        resultType: item.type,
+                      });
                       setIsOpen(false);
                       setQuery('');
                     }}

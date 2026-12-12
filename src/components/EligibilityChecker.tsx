@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, XCircle, HelpCircle, RotateCcw, ShieldCheck } from 'lucide-react';
 import type { Language } from '@/lib/schemas';
+import { trackEligibilityInteraction } from '@/lib/analytics';
 
 export type EligibilityOutcome = 'potentially_eligible' | 'potentially_ineligible' | 'more_info';
 
@@ -59,11 +60,20 @@ export function EligibilityChecker({ language }: EligibilityCheckerProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    trackEligibilityInteraction({
+      action: 'submit',
+      language,
+      outcome: evaluateEligibility(form),
+    });
   };
 
   const handleReset = () => {
     setForm(INITIAL_STATE);
     setSubmitted(false);
+    trackEligibilityInteraction({
+      action: 'reset',
+      language,
+    });
   };
 
   return (

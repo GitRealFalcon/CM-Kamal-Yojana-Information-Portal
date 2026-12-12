@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { FaqItem, Language } from '@/lib/schemas';
 import { VerificationBadge } from './VerificationBadge';
+import { trackFaqExpand } from '@/lib/analytics';
 
 interface FaqAccordionProps {
   items: FaqItem[];
@@ -26,7 +27,13 @@ export function FaqAccordion({ items, language }: FaqAccordionProps) {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${item.id}`}
-                onClick={() => setOpenId(isOpen ? null : item.id)}
+                onClick={() => {
+                  const nextOpen = isOpen ? null : item.id;
+                  if (nextOpen) {
+                    trackFaqExpand(item.id, language);
+                  }
+                  setOpenId(nextOpen);
+                }}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F8FAFC]"
               >
                 <span className="text-base font-semibold text-[#16324F]">

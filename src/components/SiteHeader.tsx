@@ -13,6 +13,7 @@ import {
   LAST_VERIFIED_LABEL_EN,
   getAlternatePath,
 } from '@/lib/site';
+import { trackLanguageSwitch } from '@/lib/analytics';
 
 interface SiteHeaderProps {
   language: Language;
@@ -102,6 +103,7 @@ export function SiteHeader({ language, alternateHref }: SiteHeaderProps) {
           <Link
             href={switchHref}
             hrefLang={targetLang}
+            onClick={() => trackLanguageSwitch(language, targetLang, switchHref)}
             className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 text-sm font-semibold text-[#16324F] transition-colors hover:border-[#14532D] hover:bg-[#F8FAFC] whitespace-nowrap"
           >
             <Globe className="h-4 w-4 text-[#14532D]" aria-hidden="true" />

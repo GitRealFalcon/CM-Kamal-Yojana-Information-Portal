@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Printer, CheckSquare, Square } from 'lucide-react';
 import type { Language } from '@/lib/schemas';
+import { trackDocumentDownload } from '@/lib/analytics';
 
 interface ChecklistItem {
   id: string;
@@ -86,7 +87,15 @@ export function DocumentChecklist({ language }: DocumentChecklistProps) {
         </div>
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => {
+            trackDocumentDownload({
+              action: 'print_checklist',
+              documentId: 'document-checklist',
+              language,
+              completedCount,
+            });
+            window.print();
+          }}
           className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#14532D] bg-[#ECFDF3] px-3.5 text-sm font-semibold text-[#14532D] transition-colors hover:bg-[#14532D] hover:text-white no-print"
         >
           <Printer className="h-4 w-4" aria-hidden="true" />

@@ -7,6 +7,7 @@ import { Breadcrumb } from './Breadcrumb';
 import { JsonLd } from './JsonLd';
 import { VerificationBadge } from './VerificationBadge';
 import { AdSlot } from './AdSlot';
+import { ArticleViewTracker } from './ArticleViewTracker';
 
 interface ArticleViewProps {
   article: Article;
@@ -29,6 +30,12 @@ export function ArticleView({ article, sources, related }: ArticleViewProps) {
   return (
     <div className="container-editorial py-8">
       <JsonLd data={buildArticleJsonLd(article)} />
+      <ArticleViewTracker
+        slug={article.slug}
+        title={article.title}
+        language={article.language}
+        verificationStatus={article.verificationStatus}
+      />
 
       <Breadcrumb
         items={[
@@ -122,6 +129,7 @@ export function ArticleView({ article, sources, related }: ArticleViewProps) {
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-analytics-source={src.id}
                       className="inline-flex items-center gap-1 font-semibold text-[#14532D] underline hover:text-[#16324F]"
                     >
                       <span>{isHi && src.titleHi ? src.titleHi : src.title}</span>
