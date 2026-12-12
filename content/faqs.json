@@ -1,0 +1,92 @@
+[
+  {
+    "id": "faq-hi-1",
+    "language": "hi",
+    "category": "general",
+    "question": "क्या upkamalyojana.online उत्तर प्रदेश सरकार की आधिकारिक वेबसाइट है?",
+    "answer": "नहीं। यह एक स्वतंत्र सूचना पोर्टल है जिसका उद्देश्य नागरिकों को सरल भाषा में सत्यापित और रिपोर्ट की गई जानकारी उपलब्ध कराना है। इस वेबसाइट पर कोई आवेदन जमा नहीं किया जा सकता और न ही कोई व्यक्तिगत दस्तावेज मांगा जाता है।",
+    "verificationStatus": "verified",
+    "relatedArticleSlug": "farzi-website-se-bachav"
+  },
+  {
+    "id": "faq-hi-2",
+    "language": "hi",
+    "category": "general",
+    "question": "सीएम कमल योजना का पूरा आधिकारिक नाम क्या है?",
+    "answer": "मीडिया रिपोर्टों के अनुसार योजना का पूरा नाम 'मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना' (Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana) बताया गया है, जिसे बोलचाल में सीएम कमल योजना कहा जा रहा है।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-sampurn-jankari"
+  },
+  {
+    "id": "faq-hi-3",
+    "language": "hi",
+    "category": "benefits",
+    "question": "क्या ₹5 लाख से ₹10 लाख तक की राशि मुफ्त अनुदान है?",
+    "answer": "नहीं। रिपोर्टों के अनुसार केवल ₹20,000 (दो किस्तों में ₹10,000 + ₹10,000) की राशि अनुदान है। ₹5 लाख से ₹10 लाख तक की सुविधा ब्याज-मुक्त व गारंटी-मुक्त बैंक ऋण के रूप में बताई गई है, जिसका मूलधन बैंक को चुकाना होगा।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-sampurn-jankari"
+  },
+  {
+    "id": "faq-hi-4",
+    "language": "hi",
+    "category": "eligibility",
+    "question": "सीएम कमल योजना में पात्रता की संभावित आयु सीमा क्या है?",
+    "answer": "प्रमुख समाचार रिपोर्टों में 18 से 60 वर्ष की आयु सीमा और उत्तर प्रदेश की पंजीकृत महिला मतदाता होने की बात कही गई है। अंतिम पात्रता नियम आधिकारिक शासनादेश (GO) जारी होने पर ही तय माने जाएंगे।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "patrata-niyam-2026"
+  },
+  {
+    "id": "faq-hi-5",
+    "language": "hi",
+    "category": "application",
+    "question": "क्या अभी ऑनलाइन आवेदन फॉर्म भरने का आधिकारिक पोर्टल शुरू हो गया है?",
+    "answer": "12 दिसंबर 2026 तक किसी अलग समर्पित ऑनलाइन आवेदन पोर्टल की आधिकारिक पुष्टि नहीं हुई है। रिपोर्टों के अनुसार ग्राम सचिवालय, सीएससी या स्थानीय निकायों के माध्यम से ऑफलाइन प्रक्रिया संचालित हो सकती है। किसी भी संदिग्ध लिंक पर पैसे या ओटीपी न दें।",
+    "verificationStatus": "awaiting_confirmation",
+    "relatedArticleSlug": "farzi-website-se-bachav"
+  },
+  {
+    "id": "faq-en-1",
+    "language": "en",
+    "category": "general",
+    "question": "Is upkamalyojana.online an official Government of Uttar Pradesh website?",
+    "answer": "No. This is an independent information portal designed to explain verified and reported updates in plain language. We do not accept government applications, charge fees, or collect Aadhaar, bank details, or OTPs.",
+    "verificationStatus": "verified",
+    "relatedArticleSlug": "avoid-fake-websites-fraud-guide"
+  },
+  {
+    "id": "faq-en-2",
+    "language": "en",
+    "category": "general",
+    "question": "What is the full name of CM Kamal Yojana?",
+    "answer": "According to national news reports, the scheme is named Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana, widely referred to as CM Kamal Yojana.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-complete-guide"
+  },
+  {
+    "id": "faq-en-3",
+    "language": "en",
+    "category": "benefits",
+    "question": "Is the ₹5 lakh to ₹10 lakh amount a free grant?",
+    "answer": "No. Reports distinguish the two: ₹20,000 (two instalments of ₹10,000 each) is reported as a direct grant, while ₹5 lakh to ₹10 lakh is reported as an interest-free, collateral-free institutional bank loan whose principal must be repaid.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-complete-guide"
+  },
+  {
+    "id": "faq-en-4",
+    "language": "en",
+    "category": "eligibility",
+    "question": "What are the reported eligibility criteria?",
+    "answer": "Major news reports mention UP residency, registered woman voter status, and age between 18 and 60 years, excluding regular government employees. Final rules will only be confirmed once the official Government Order (GO) is released.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "eligibility-rules-2026"
+  },
+  {
+    "id": "faq-en-5",
+    "language": "en",
+    "category": "application",
+    "question": "Has an official online registration portal launched yet?",
+    "answer": "As of 12 December 2026, no dedicated official online registration portal is confirmed. Reports suggest offline facilitation through Gram Sachivalayas, CSCs, and urban local body offices. Always verify links via up.gov.in.",
+    "verificationStatus": "awaiting_confirmation",
+    "relatedArticleSlug": "avoid-fake-websites-fraud-guide"
+  }
+]

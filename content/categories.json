@@ -1,0 +1,127 @@
+[
+  {
+    "id": "shg-members",
+    "titleHi": "स्वयं सहायता समूह (SHG) की महिलाएं",
+    "titleEn": "Self-Help Group (SHG) Members",
+    "descriptionHi": "ग्रामीण और शहरी क्षेत्रों में स्वयं सहायता समूहों से जुड़ी महिलाएं जो छोटे उद्योग या आजीविका गतिविधि चला रही हैं।",
+    "descriptionEn": "Women associated with rural or urban Self-Help Groups engaged in livelihood or micro-enterprise activities.",
+    "eligibilityHi": [
+      "उत्तर प्रदेश की स्थायी निवासी व पंजीकृत महिला मतदाता (रिपोर्ट के अनुसार)",
+      "आयु 18 से 60 वर्ष के बीच (अंतिम शासनादेश की प्रतीक्षा)",
+      "सक्रिय SHG सदस्यता का विवरण (दिशानिर्देश जारी होने पर स्पष्ट होगा)"
+    ],
+    "eligibilityEn": [
+      "Permanent resident and registered woman voter of Uttar Pradesh (reported)",
+      "Aged 18 to 60 years (awaiting final Government Order)",
+      "Active SHG membership record (subject to official guidelines)"
+    ],
+    "benefitsHi": "संभावित रूप से दो किस्तों में ₹20,000 का अनुदान और आगे व्यवसाय विस्तार हेतु ₹5–10 लाख तक का बैंक ऋण।",
+    "benefitsEn": "Reportedly eligible for ₹20,000 grant in two instalments plus access to ₹5–10 lakh collateral-free, interest-free bank loans.",
+    "documentsHi": ["आधार कार्ड (पहचान हेतु संभावित)", "वोटर आईडी कार्ड", "बैंक पासबुक", "SHG सदस्यता प्रमाण (यदि लागू हो)"],
+    "documentsEn": ["Aadhaar card (likely for ID)", "Voter ID card", "Bank passbook", "SHG membership record (if applicable)"],
+    "verificationStatus": "reported",
+    "sourceIds": ["the-hindu-dec-2026", "newsonair-dec-2026"],
+    "relatedArticleHi": "patrata-niyam-2026",
+    "relatedArticleEn": "eligibility-rules-2026"
+  },
+  {
+    "id": "banking-cadre",
+    "titleHi": "बैंकिंग व अन्य कैडर कर्मी (जैसे बीसी सखी)",
+    "titleEn": "Banking & Community Cadre Workers",
+    "descriptionHi": "स्थानीय स्तर पर बैंकिंग, डिजिटल और सामुदायिक सेवाएं देने वाली कैडर महिलाएं (दिशानिर्देशों के अधीन)।",
+    "descriptionEn": "Women serving in local banking, digital literacy, or community cadre roles (subject to official confirmation).",
+    "eligibilityHi": [
+      "संबंधित विभाग द्वारा मान्यता प्राप्त कैडर भूमिका की पुष्टि आवश्यक",
+      "उत्तर प्रदेश निवासी व मतदाता होना (रिपोर्ट के अनुसार)",
+      "नियमित सरकारी वेतनभोगी श्रेणी में न आना"
+    ],
+    "eligibilityEn": [
+      "Official confirmation of qualifying cadre roles required",
+      "UP residency and voter registration (reported)",
+      "Not classified as a regular salaried government employee"
+    ],
+    "benefitsHi": "अंतिम शासनादेश (GO) में स्पष्ट होने के बाद अनुदान व ऋण लिंकेज लाभ।",
+    "benefitsEn": "Grant and loan linkage benefits subject to confirmation in the final Government Order.",
+    "documentsHi": ["वोटर आईडी कार्ड", "बैंक खाता विवरण", "कैडर पहचान/नियुक्ति प्रमाण (यदि लागू हो)"],
+    "documentsEn": ["Voter ID card", "Bank account details", "Cadre engagement letter (if applicable)"],
+    "verificationStatus": "awaiting_confirmation",
+    "sourceIds": ["the-hindu-dec-2026"],
+    "relatedArticleHi": "patrata-niyam-2026",
+    "relatedArticleEn": "eligibility-rules-2026"
+  },
+  {
+    "id": "pension-beneficiaries",
+    "titleHi": "पात्र पेंशन लाभार्थी महिलाएं",
+    "titleEn": "Eligible Pension Beneficiaries",
+    "descriptionHi": "विधवा/निराश्रित महिला पेंशन और दिव्यांगजन पेंशन प्राप्त करने वाली महिलाएं (मीडिया रिपोर्टों के अनुसार शामिल)।",
+    "descriptionEn": "Women receiving widow/destitute or disability pensions (reported as included categories).",
+    "eligibilityHi": [
+      "पहले से अनुमोदित निराश्रित/विधवा या दिव्यांगजन पेंशन रिकॉर्ड",
+      "उत्तर प्रदेश में मतदाता पंजीकरण और निवास (रिपोर्ट के अनुसार)",
+      "18–60 वर्ष आयु वर्ग की शर्त अंतिम GO में सत्यापित की जाएगी"
+    ],
+    "eligibilityEn": [
+      "Existing approved widow/destitute or disability pension record",
+      "UP residency and voter registration (reported)",
+      "18–60 age criterion subject to final GO verification"
+    ],
+    "benefitsHi": "रिपोर्टों के अनुसार प्रारंभिक अनुदान और पात्रता पूर्ण होने पर स्वरोजगार ऋण सहायता।",
+    "benefitsEn": "Reportedly covered for initial grant support and self-employment loan linkages upon guideline confirmation.",
+    "documentsHi": ["आधार कार्ड व वोटर आईडी", "बैंक पासबुक", "पेंशन स्वीकृति/पीपीओ विवरण (यदि लागू हो)"],
+    "documentsEn": ["Aadhaar and Voter ID", "Bank passbook", "Pension approval record (if applicable)"],
+    "verificationStatus": "reported",
+    "sourceIds": ["the-hindu-dec-2026", "indian-express-dec-2026"],
+    "relatedArticleHi": "patrata-niyam-2026",
+    "relatedArticleEn": "eligibility-rules-2026"
+  },
+  {
+    "id": "contractual-outsourced",
+    "titleHi": "संविदा व आउटसोर्सिंग महिला कर्मी",
+    "titleEn": "Contractual & Outsourced Women Workers",
+    "descriptionHi": "गैर-स्थायी संविदा या आउटसोर्सिंग व्यवस्था में कार्यरत महिलाएं (नियमित सरकारी कर्मचारी नहीं)।",
+    "descriptionEn": "Women working on contractual or outsourced engagements (distinct from regular permanent government employees).",
+    "eligibilityHi": [
+      "नियमित/स्थायी सरकारी कर्मचारी या आयकरदाता न होना (रिपोर्ट के अनुसार)",
+      "अन्य निवास, आयु व वोटर पंजीकरण शर्तों की पूर्ति",
+      "विभागीय स्पष्टीकरण के बाद अंतिम पात्रता तय होगी"
+    ],
+    "eligibilityEn": [
+      "Not a regular permanent government employee or taxpayer (reported)",
+      "Meets UP residency, age, and voter registration criteria",
+      "Final inclusion pending departmental Government Order"
+    ],
+    "benefitsHi": "पात्र घोषित होने पर चरणबद्ध अनुदान व व्यवसाय ऋण सुविधा।",
+    "benefitsEn": "Phased grant and enterprise loan facilities if included in final guidelines.",
+    "documentsHi": ["वोटर आईडी व आधार कार्ड", "बैंक पासबुक", "संविदा/आउटसोर्सिंग प्रमाण (यदि मांगा जाए)"],
+    "documentsEn": ["Voter ID and Aadhaar", "Bank passbook", "Contractual engagement proof (if requested)"],
+    "verificationStatus": "reported",
+    "sourceIds": ["the-hindu-dec-2026", "indian-express-dec-2026"],
+    "relatedArticleHi": "patrata-niyam-2026",
+    "relatedArticleEn": "eligibility-rules-2026"
+  },
+  {
+    "id": "general-self-employment",
+    "titleHi": "सामान्य स्वरोजगार इच्छुक महिलाएं",
+    "titleEn": "General Self-Employment Applicants",
+    "descriptionHi": "ग्रामीण व शहरी क्षेत्रों की वे महिलाएं जो नया छोटा व्यवसाय या घरेलू उद्यम शुरू करना चाहती हैं।",
+    "descriptionEn": "Rural and urban women in Uttar Pradesh planning to start or strengthen a small household or local business.",
+    "eligibilityHi": [
+      "उत्तर प्रदेश की निवासी और पंजीकृत मतदाता (रिपोर्ट के अनुसार)",
+      "आयु 18–60 वर्ष के मध्य (अंतिम पुष्टि लंबित)",
+      "आयकरदाता या नियमित सरकारी कर्मचारी न होना"
+    ],
+    "eligibilityEn": [
+      "Resident and registered voter of Uttar Pradesh (reported)",
+      "Aged 18–60 years (awaiting confirmation)",
+      "Not an income-tax payer or regular government employee"
+    ],
+    "benefitsHi": "रिपोर्टों के अनुसार ₹10,000 + ₹10,000 का संभावित अनुदान और कौशल प्रशिक्षण के बाद बैंक ऋण विकल्प।",
+    "benefitsEn": "Reportedly ₹10,000 + ₹10,000 phased grant and optional bank loan support post training.",
+    "documentsHi": ["आधार कार्ड (पहचान हेतु)", "वोटर आईडी कार्ड", "बैंक पासबुक", "पासपोर्ट साइज फोटो", "निवास प्रमाण"],
+    "documentsEn": ["Aadhaar card", "Voter ID card", "Bank passbook", "Passport-size photos", "Proof of residence"],
+    "verificationStatus": "reported",
+    "sourceIds": ["newsonair-dec-2026", "indian-express-dec-2026"],
+    "relatedArticleHi": "cm-kamal-yojana-sampurn-jankari",
+    "relatedArticleEn": "cm-kamal-yojana-complete-guide"
+  }
+]

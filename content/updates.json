@@ -1,0 +1,41 @@
+[
+  {
+    "id": "upd-dec-12-portal-check",
+    "title": "अलग ऑनलाइन पोर्टल को लेकर सावधानी: अभी केवल आधिकारिक यूपी सरकार पोर्टल देखें",
+    "titleEn": "Online Portal Caution: Rely Only on Official UP Government Channels",
+    "summary": "12 दिसंबर 2026 तक योजना के लिए किसी अलग समर्पित ऑनलाइन आवेदन वेबसाइट की आधिकारिक पुष्टि नहीं हुई है। फर्जी वेबसाइटों पर आधार, बैंक विवरण या ओटीपी साझा न करें।",
+    "summaryEn": "As of 12 December 2026, no dedicated official online registration portal is confirmed. Do not share Aadhaar, bank details, or OTP on third-party sites.",
+    "publicationDate": "2026-12-12",
+    "sourceId": "up-gov-portal",
+    "sourceAuthority": "Independent Verification Check (up.gov.in)",
+    "verificationStatus": "verified",
+    "articleSlugHi": "farzi-website-se-bachav",
+    "articleSlugEn": "avoid-fake-websites-fraud-guide"
+  },
+  {
+    "id": "upd-dec-11-grant-loan",
+    "title": "वित्तीय सहायता संरचना: ₹20,000 अनुदान और ₹5–10 लाख बैंक ऋण का अंतर स्पष्ट",
+    "titleEn": "Financial Structure Clarification: ₹20,000 Grant vs. ₹5–10 Lakh Bank Loan",
+    "summary": "प्रमुख आर्थिक व राष्ट्रीय समाचार रिपोर्टों में बताया गया है कि ₹20,000 की संभावित राशि दो किस्तों में अनुदान है, जबकि ₹5–10 लाख की सुविधा बैंक ऋण है जिसे चुकाना होता है।",
+    "summaryEn": "National news reports clarify that ₹20,000 is reported as a two-instalment grant, whereas ₹5–10 lakh is a bank loan that must be repaid.",
+    "publicationDate": "2026-12-11",
+    "sourceId": "livemint-dec-2026",
+    "sourceAuthority": "Mint (Livemint)",
+    "verificationStatus": "reported",
+    "articleSlugHi": "cm-kamal-yojana-sampurn-jankari",
+    "articleSlugEn": "cm-kamal-yojana-complete-guide"
+  },
+  {
+    "id": "upd-dec-10-eligibility",
+    "title": "संभावित पात्रता व ऑफलाइन शिविरों की चर्चा (शासनादेश की प्रतीक्षा)",
+    "titleEn": "Reported Eligibility & Offline Camp Framework (Awaiting GO)",
+    "summary": "आकाशवाणी व द हिंदू की रिपोर्टों के अनुसार ग्राम सचिवालय, सीएससी और शहरी निकायों के माध्यम से प्रक्रिया संचालित किए जाने की संभावना है। अंतिम शासनादेश (GO) अभी जारी होना है।",
+    "summaryEn": "According to Akashvani News and The Hindu reports, facilitation is expected via Gram Sachivalayas, CSCs, and urban local bodies. Final Government Order is awaited.",
+    "publicationDate": "2026-12-10",
+    "sourceId": "newsonair-dec-2026",
+    "sourceAuthority": "Akashvani News / The Hindu",
+    "verificationStatus": "reported",
+    "articleSlugHi": "patrata-niyam-2026",
+    "articleSlugEn": "eligibility-rules-2026"
+  }
+]

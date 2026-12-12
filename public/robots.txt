@@ -1,0 +1,6 @@
+# robots.txt for https://upkamalyojana.online
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://upkamalyojana.online/sitemap.xml

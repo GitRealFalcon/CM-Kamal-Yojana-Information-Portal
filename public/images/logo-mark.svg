@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="CM Kamal Yojana editorial mark">
+  <rect width="48" height="48" rx="10" fill="#14532D"/>
+  <path d="M24 11C20.5 16.2 19 20.8 19 25.2C19 29.5 21.2 32.5 24 33.8C26.8 32.5 29 29.5 29 25.2C29 20.8 27.5 16.2 24 11Z" fill="#FFFFFF"/>
+  <path d="M24 33.8C19.5 32.4 14.4 28.4 12.2 21.5C15.9 21.6 18.8 23.2 20.6 25.6" fill="#FFFFFF" fill-opacity="0.88"/>
+  <path d="M24 33.8C28.5 32.4 33.6 28.4 35.8 21.5C32.1 21.6 29.2 23.2 27.4 25.6" fill="#FFFFFF" fill-opacity="0.88"/>
+  <path d="M12 37.5H36" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="24" cy="24.5" r="2.2" fill="#F59E0B"/>
+</svg>

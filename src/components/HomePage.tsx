@@ -1,0 +1,581 @@
+import Link from 'next/link';
+import {
+  ArrowRight,
+  ShieldCheck,
+  FileText,
+  Users,
+  Wallet,
+  ExternalLink,
+  Calendar,
+  BookOpen,
+  ClipboardCheck,
+  AlertTriangle,
+} from 'lucide-react';
+import type { Language } from '@/lib/schemas';
+import {
+  getArticles,
+  getBeneficiaryCategories,
+  getFaqs,
+  getFinancialSteps,
+  getSearchIndex,
+  getSources,
+  getUpdates,
+} from '@/lib/content';
+import {
+  LAST_VERIFIED_LABEL_EN,
+  LAST_VERIFIED_LABEL_HI,
+  OFFICIAL_SCHEME_NAME,
+  OFFICIAL_SCHEME_NAME_HI,
+} from '@/lib/site';
+import { SearchBar } from './SearchBar';
+import { VerificationBadge } from './VerificationBadge';
+import { BeneficiaryCategories } from './BeneficiaryCategories';
+import { FinancialTimeline } from './FinancialTimeline';
+import { DocumentChecklist } from './DocumentChecklist';
+import { FaqAccordion } from './FaqAccordion';
+import { AdSlot } from './AdSlot';
+
+interface HomePageProps {
+  language: Language;
+}
+
+export function HomePage({ language }: HomePageProps) {
+  const isHi = language === 'hi';
+  const sources = getSources();
+  const categories = getBeneficiaryCategories();
+  const financialSteps = getFinancialSteps();
+  const updates = getUpdates();
+  const articles = getArticles(language);
+  const faqs = getFaqs(language);
+  const searchIndex = getSearchIndex();
+
+  const links = {
+    scheme: isHi ? '/hi/yojana/' : '/en/scheme/',
+    eligibility: isHi ? '/hi/patrata/' : '/en/eligibility/',
+    benefits: isHi ? '/hi/labh/' : '/en/benefits/',
+    documents: isHi ? '/hi/documents/' : '/en/documents/',
+    apply: isHi ? '/hi/aavedan-prakriya/' : '/en/how-to-apply/',
+    updates: isHi ? '/hi/latest-updates/' : '/en/latest-updates/',
+    faq: isHi ? '/hi/faq/' : '/en/faq/',
+  };
+
+  return (
+    <div>
+      {/* 3. Search Bar Strip */}
+      <section className="border-b border-[#E2E8F0] bg-[#EFF4F9] py-4 no-print">
+        <div className="container-editorial">
+          <SearchBar items={searchIndex} language={language} />
+        </div>
+      </section>
+
+      {/* 4. Hero Section */}
+      <section className="bg-white border-b border-[#E2E8F0]">
+        <div className="container-editorial py-10 md:py-14">
+          <div className="grid grid-cols-1 gap-8 items-center lg:grid-cols-12">
+            <div className="lg:col-span-6 min-w-0">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <VerificationBadge status="reported" language={language} />
+                <span className="text-xs font-medium text-[#475569]">
+                  {isHi
+                    ? `समीक्षा: ${LAST_VERIFIED_LABEL_HI}`
+                    : `Reviewed: ${LAST_VERIFIED_LABEL_EN}`}
+                </span>
+              </div>
+
+              <h1 className="text-3xl font-bold text-[#16324F] sm:text-4xl lg:text-[42px] leading-tight mb-4">
+                {isHi
+                  ? 'मुख्यमंत्री कमल योजना की पूरी जानकारी'
+                  : 'Your Independent Guide to CM Kamal Yojana'}
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-6 max-w-xl">
+                {isHi
+                  ? 'योजना के लाभ, पात्रता, आवश्यक दस्तावेज और आवेदन प्रक्रिया को आसान भाषा और स्पष्ट स्रोत-सत्यापन के साथ समझें।'
+                  : 'Understand benefits, eligibility, documents, and reported application steps in plain language with clear source verification.'}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={links.scheme}
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#14532D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0F3F22]"
+                >
+                  <span>{isHi ? 'योजना विवरण देखें' : 'Read Scheme Guide'}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={links.eligibility}
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#16324F] bg-white px-5 text-sm font-semibold text-[#16324F] transition-colors hover:bg-[#EFF4F9]"
+                >
+                  <span>{isHi ? 'पात्रता जांचें' : 'Check Eligibility'}</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 min-w-0">
+              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FBF7EE]">
+                <img
+                  src="/images/hero-editorial.jpg"
+                  alt={
+                    isHi
+                      ? 'उत्तर प्रदेश के सामुदायिक कार्यस्थल में सहयोग करती महिला उद्यमी'
+                      : 'Women entrepreneurs from Uttar Pradesh collaborating in a bright community workshop'
+                  }
+                  width={1280}
+                  height={720}
+                  className="h-auto w-full object-cover aspect-[16/9]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Navigation Links */}
+      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-6 no-print">
+        <div className="container-editorial">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { href: links.eligibility, icon: ShieldCheck, label: isHi ? 'पात्रता' : 'Eligibility' },
+              { href: links.benefits, icon: Wallet, label: isHi ? 'लाभ व अनुदान' : 'Benefits & Loan' },
+              { href: links.documents, icon: FileText, label: isHi ? 'दस्तावेज' : 'Documents' },
+              { href: links.apply, icon: ClipboardCheck, label: isHi ? 'आवेदन प्रक्रिया' : 'How to Apply' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex min-h-[56px] items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#16324F] transition-colors hover:border-[#14532D] hover:bg-[#ECFDF3]"
+                >
+                  <Icon className="h-5 w-5 shrink-0 text-[#14532D]" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Scheme Summary */}
+      <section className="container-editorial py-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-3">
+              {isHi ? 'योजना का सारांश' : 'Scheme Summary'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-4">
+              {isHi
+                ? `${OFFICIAL_SCHEME_NAME_HI} (${OFFICIAL_SCHEME_NAME}) को बोलचाल में सीएम कमल योजना कहा जा रहा है। नीचे दी गई तालिका मीडिया रिपोर्टों में उपलब्ध जानकारी और उसकी सत्यापन स्थिति स्पष्ट करती है।`
+                : `${OFFICIAL_SCHEME_NAME} is widely referred to as CM Kamal Yojana. The summary table below clearly separates reported parameters from confirmed official notifications.`}
+            </p>
+            <img
+              src="/images/scheme-overview.jpg"
+              alt={
+                isHi
+                  ? 'स्वरोजगार और व्यवसाय योजना देखती हुई महिला'
+                  : 'Indian woman reviewing her small-business notebook'
+              }
+              width={960}
+              height={540}
+              className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="lg:col-span-7 overflow-x-auto">
+            <table className="w-full min-w-[460px] border-collapse overflow-hidden rounded-xl border border-[#E2E8F0] bg-white text-sm">
+              <caption className="sr-only">
+                {isHi ? 'सीएम कमल योजना सारांश तालिका' : 'CM Kamal Yojana Summary Table'}
+              </caption>
+              <thead>
+                <tr className="bg-[#EFF4F9] text-left text-[#16324F]">
+                  <th className="border-b border-[#E2E8F0] px-4 py-3 font-semibold">
+                    {isHi ? 'विवरण' : 'Parameter'}
+                  </th>
+                  <th className="border-b border-[#E2E8F0] px-4 py-3 font-semibold">
+                    {isHi ? 'उपलब्ध जानकारी' : 'Reported Information'}
+                  </th>
+                  <th className="border-b border-[#E2E8F0] px-4 py-3 font-semibold">
+                    {isHi ? 'स्थिति' : 'Status'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                <tr>
+                  <td className="px-4 py-3 font-medium text-[#16324F]">
+                    {isHi ? 'योजना का नाम' : 'Scheme Name'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {isHi ? OFFICIAL_SCHEME_NAME_HI : OFFICIAL_SCHEME_NAME}
+                  </td>
+                  <td className="px-4 py-3">
+                    <VerificationBadge status="reported" language={language} />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-[#16324F]">
+                    {isHi ? 'राज्य व लक्ष्य समूह' : 'State & Target'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {isHi
+                      ? 'उत्तर प्रदेश की 3 करोड़+ संभावित महिला मतदाता'
+                      : '3 crore+ eligible women voters in Uttar Pradesh'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <VerificationBadge status="reported" language={language} />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-[#16324F]">
+                    {isHi ? 'संभावित अनुदान' : 'Direct Grant'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {isHi ? '₹20,000 (दो किस्तों में ₹10,000 + ₹10,000)' : '₹20,000 total (₹10,000 + ₹10,000)'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <VerificationBadge status="reported" language={language} />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-[#16324F]">
+                    {isHi ? 'बैंक ऋण सुविधा' : 'Bank Loan Option'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {isHi
+                      ? '₹5–10 लाख (ब्याज व गारंटी मुक्त ऋण — वापसी अनिवार्य)'
+                      : '₹5–10 lakh (interest-free, collateral-free — repayable loan)'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <VerificationBadge status="reported" language={language} />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-[#16324F]">
+                    {isHi ? 'आवेदन पोर्टल' : 'Application Portal'}
+                  </td>
+                  <td className="px-4 py-3">
+                    {isHi
+                      ? 'अलग ऑनलाइन पोर्टल की अभी आधिकारिक पुष्टि नहीं'
+                      : 'No dedicated online portal officially confirmed yet'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <VerificationBadge status="awaiting_confirmation" language={language} />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div className="container-editorial">
+        <AdSlot slotId="home-mid-1" language={language} />
+      </div>
+
+      {/* 6 & 9. Important Benefits + Financial Assistance Timeline */}
+      <section className="bg-white border-y border-[#E2E8F0] py-12">
+        <div className="container-editorial">
+          <div className="max-w-2xl mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-2">
+              {isHi
+                ? 'प्रमुख लाभ एवं वित्तीय सहायता के चरण'
+                : 'Key Benefits & Financial Assistance Timeline'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              {isHi
+                ? 'सीधे अनुदान, प्रशिक्षण, शर्त-आधारित दूसरी किस्त और बैंक ऋण को स्पष्ट रूप से अलग-अलग समझें।'
+                : 'See the exact step-by-step distinction between direct grants, training, conditional support, and institutional bank loans.'}
+            </p>
+          </div>
+          <FinancialTimeline steps={financialSteps} language={language} />
+          <div className="mt-6">
+            <Link
+              href={links.benefits}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14532D] hover:underline"
+            >
+              <span>{isHi ? 'लाभ व ऋण की पूरी गाइड देखें' : 'View full benefits & loan guide'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Beneficiary Categories */}
+      <section className="container-editorial py-12">
+        <div className="max-w-2xl mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-2">
+            {isHi ? 'संभावित लाभार्थी श्रेणियां' : 'Potential Beneficiary Categories'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#475569]">
+            {isHi
+              ? 'केवल आधिकारिक शासनादेश (GO) में पुष्टि होने पर ही किसी श्रेणी को अंतिम स्वीकृत माना जाएगा।'
+              : 'No category is treated as officially approved until confirmed by formal government guidelines.'}
+          </p>
+        </div>
+        <BeneficiaryCategories
+          categories={categories}
+          sources={sources}
+          language={language}
+          compact
+        />
+      </section>
+
+      {/* 8. Eligibility Overview */}
+      <section className="bg-white border-y border-[#E2E8F0] py-12">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 gap-8 items-center lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <img
+                src="/images/eligibility-guide.jpg"
+                alt={
+                  isHi
+                    ? 'उत्तर प्रदेश की विविध आयु वर्ग की महिलाएं'
+                    : 'Diverse women from rural and urban Uttar Pradesh'
+                }
+                width={960}
+                height={540}
+                className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="lg:col-span-6">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-3">
+                {isHi ? 'पात्रता का संक्षिप्त परिचय' : 'Eligibility Overview'}
+              </h2>
+              <p className="text-sm sm:text-base text-[#475569] mb-4">
+                {isHi
+                  ? 'प्रमुख समाचार रिपोर्टों के अनुसार उत्तर प्रदेश की 18–60 वर्ष की पंजीकृत महिला मतदाता पात्रता दायरे में आ सकती हैं, जबकि नियमित सरकारी कर्मचारी और आयकरदाता बाहर रखे जाने की संभावना है।'
+                  : 'National reporting indicates UP-resident women voters aged 18–60 may qualify, while regular government employees and taxpayers are expected to be excluded.'}
+              </p>
+              <Link
+                href={links.eligibility}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#14532D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0F3F22]"
+              >
+                <Users className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {isHi ? 'निःशुल्क प्रारंभिक पात्रता जांच करें' : 'Use Preliminary Eligibility Checker'}
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10 & 11. Application Process + Printable Documents */}
+      <section className="container-editorial py-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl font-bold text-[#16324F] mb-3">
+              {isHi ? 'आवेदन प्रक्रिया (संभावित चरण)' : 'Application Process (Reported Steps)'}
+            </h2>
+            <p className="text-sm text-[#475569] mb-4">
+              {isHi
+                ? '12 दिसंबर 2026 तक कोई समर्पित ऑनलाइन पंजीकरण वेबसाइट सत्यापित नहीं है। रिपोर्टों के अनुसार स्थानीय स्तर पर निम्नलिखित माध्यम से प्रक्रिया चल सकती है:'
+                : 'No dedicated online registration website is confirmed as of 12 December 2026. Reports point to local offline facilitation:'}
+            </p>
+            <ol className="space-y-3 text-sm text-[#172033] mb-5 list-decimal pl-5">
+              <li>
+                {isHi
+                  ? 'आधिकारिक शासनादेश (GO) और जिला स्तर की घोषणा की प्रतीक्षा करें।'
+                  : 'Wait for the official Government Order (GO) and district-level schedule.'}
+              </li>
+              <li>
+                {isHi
+                  ? 'ग्राम सचिवालय, कॉमन सर्विस सेंटर (CSC) या नगर निकाय कार्यालय से पुष्टि करें।'
+                  : 'Verify camps locally via Gram Sachivalayas, CSCs, or urban local bodies.'}
+              </li>
+              <li>
+                {isHi
+                  ? 'सत्यापित फॉर्म में सही विवरण भरें और केवल आधिकारिक काउंटर पर जमा करें।'
+                  : 'Submit only verified official forms at authorized centers.'}
+              </li>
+              <li>
+                {isHi
+                  ? 'किसी अनजान वेबसाइट, व्हाट्सऐप लिंक या एजेंट को पैसे या ओटीपी न दें।'
+                  : 'Never share OTPs or pay fees to third-party links or agents.'}
+              </li>
+            </ol>
+            <Link
+              href={links.apply}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14532D] hover:underline"
+            >
+              <span>{isHi ? 'आवेदन व सुरक्षा गाइड पढ़ें' : 'Read full application & safety guide'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-6">
+            <DocumentChecklist language={language} />
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Latest Updates */}
+      <section className="bg-white border-y border-[#E2E8F0] py-12">
+        <div className="container-editorial">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F]">
+                {isHi ? 'ताजा अपडेट और सूचनाएं' : 'Latest Updates & Notices'}
+              </h2>
+            </div>
+            <Link
+              href={links.updates}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#14532D] hover:underline"
+            >
+              <span>{isHi ? 'सभी अपडेट देखें' : 'View all updates'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {updates.map((upd) => {
+              const artSlug = isHi ? upd.articleSlugHi : upd.articleSlugEn;
+              return (
+                <article
+                  key={upd.id}
+                  className="flex flex-col rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <VerificationBadge status={upd.verificationStatus} language={language} />
+                    <span className="inline-flex items-center gap-1 text-xs text-[#475569]">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      {upd.publicationDate}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#16324F] mb-2">
+                    {isHi ? upd.title : upd.titleEn}
+                  </h3>
+                  <p className="text-sm text-[#475569] mb-4">
+                    {isHi ? upd.summary : upd.summaryEn}
+                  </p>
+                  <div className="mt-auto pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#475569]">{upd.sourceAuthority}</span>
+                    {artSlug ? (
+                      <Link
+                        href={`/${language}/articles/${artSlug}/`}
+                        className="font-semibold text-[#14532D] hover:underline"
+                      >
+                        {isHi ? 'पढ़ें →' : 'Read →'}
+                      </Link>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Detailed Information Articles */}
+      <section className="container-editorial py-12">
+        <div className="mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-1">
+            {isHi ? 'विस्तृत जानकारी वाले लेख' : 'Detailed Editorial Guides'}
+          </h2>
+          <p className="text-sm text-[#475569]">
+            {isHi
+              ? 'स्रोत संदर्भ, अंतिम समीक्षा तिथि और सत्यापन स्थिति के साथ लिखे गए लेख।'
+              : 'In-depth guides published with source citations, verification labels, and review dates.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {articles.map((art) => (
+            <article
+              key={art.slug}
+              className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
+            >
+              {art.image ? (
+                <img
+                  src={art.image}
+                  alt={art.imageAlt ?? art.title}
+                  className="h-44 w-full object-cover border-b border-[#E2E8F0]"
+                  loading="lazy"
+                />
+              ) : null}
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <VerificationBadge status={art.verificationStatus} language={language} />
+                  <span className="text-xs text-[#475569]">{art.updatedAt}</span>
+                </div>
+                <h3 className="text-base font-bold text-[#16324F] mb-2">
+                  <Link href={`/${language}/articles/${art.slug}/`} className="hover:text-[#14532D] hover:underline">
+                    {art.title}
+                  </Link>
+                </h3>
+                <p className="text-sm text-[#475569] mb-4 line-clamp-3">{art.description}</p>
+                <Link
+                  href={`/${language}/articles/${art.slug}/`}
+                  className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#14532D] hover:underline"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>{isHi ? 'पूरा लेख पढ़ें' : 'Read full guide'}</span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 14. Frequently Asked Questions */}
+      <section className="bg-white border-y border-[#E2E8F0] py-12">
+        <div className="container-editorial max-w-4xl">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F]">
+              {isHi ? 'अक्सर पूछे जाने वाले प्रश्न (FAQ)' : 'Frequently Asked Questions'}
+            </h2>
+            <Link
+              href={links.faq}
+              className="text-sm font-semibold text-[#14532D] hover:underline"
+            >
+              {isHi ? 'सभी प्रश्न देखें' : 'See all FAQs'}
+            </Link>
+          </div>
+          <FaqAccordion items={faqs} language={language} />
+        </div>
+      </section>
+
+      {/* 15. Official Government Sources & Disclaimer */}
+      <section className="container-editorial py-12">
+        <h2 className="text-2xl font-bold text-[#16324F] mb-4">
+          {isHi ? 'सत्यापित सरकारी स्रोत एवं प्रमुख संदर्भ' : 'Official Government Sources & References'}
+        </h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mb-8">
+          {sources.map((src) => (
+            <div
+              key={src.id}
+              className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-4"
+            >
+              <div className="flex items-start justify-between gap-2 mb-2">
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#14532D] underline hover:text-[#16324F]"
+                >
+                  <span>{isHi && src.titleHi ? src.titleHi : src.title}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+                <VerificationBadge status={src.verificationStatus} language={language} />
+              </div>
+              <p className="text-xs text-[#475569]">
+                {src.issuingAuthority} · {isHi ? `समीक्षा: ${src.accessedAt}` : `Accessed: ${src.accessedAt}`}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-xl border border-[#CBD5E1] bg-[#EFF4F9] p-5 flex items-start gap-3">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-[#16324F] mt-0.5" aria-hidden="true" />
+          <p className="text-sm text-[#172033]">
+            <strong>{isHi ? 'स्वतंत्र पोर्टल अस्वीकरण: ' : 'Independent Portal Disclaimer: '}</strong>
+            {isHi
+              ? 'upkamalyojana.online किसी भी सरकारी विभाग या मंत्रालय से संबद्ध नहीं है। अंतिम नियम, आवेदन तिथियां और अनुदान शर्तें केवल उत्तर प्रदेश सरकार के आधिकारिक शासनादेश (GO) के माध्यम से ही मान्य मानी जाएंगी।'
+              : 'upkamalyojana.online is not affiliated with any government department or ministry. Final rules, application dates, and benefit terms are authoritative only as published in official Government Orders (GOs).'}
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

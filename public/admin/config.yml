@@ -1,0 +1,131 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_ORG/up-kamal-yojana
+  branch: main
+  # IMPORTANT: Set base_url to your secure OAuth proxy (e.g. Cloudflare Worker / Vercel OAuth handler).
+  # NEVER embed a GitHub Personal Access Token here or in frontend code.
+  # base_url: https://oauth.upkamalyojana.online
+
+publish_mode: editorial_workflow
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://upkamalyojana.online
+
+collections:
+  - name: articles_hi
+    label: "Hindi Articles (हिन्दी लेख)"
+    folder: content/articles/hi
+    create: true
+    extension: mdx
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "ID", name: "id", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Language", name: "language", widget: "hidden", default: "hi" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - scheme-info
+          - eligibility
+          - application
+          - documents
+          - installments
+          - loan-info
+          - latest-updates
+          - notifications
+          - fraud-awareness
+          - faq
+      - { label: "Author", name: "author", widget: "string", default: "संपादकीय डेस्क, upkamalyojana.online" }
+      - { label: "Reviewer", name: "reviewer", widget: "string", required: false }
+      - label: "Editorial Status"
+        name: "status"
+        widget: "select"
+        options: [draft, review, verified, published, archived]
+        default: draft
+      - label: "Verification Status"
+        name: "verificationStatus"
+        widget: "select"
+        options: [verified, reported, awaiting_confirmation, outdated]
+        default: reported
+      - { label: "Created At", name: "createdAt", widget: "string" }
+      - { label: "Updated At", name: "updatedAt", widget: "string" }
+      - { label: "Published At", name: "publishedAt", widget: "string" }
+      - { label: "Verified At", name: "verifiedAt", widget: "string", required: false }
+      - { label: "Source IDs (from sources.json)", name: "sources", widget: "list" }
+      - { label: "English Translation Slug", name: "translationSlug", widget: "string", required: false }
+      - { label: "Reading Time (minutes)", name: "readingTimeMinutes", widget: "number", default: 4 }
+      - { label: "Body (MDX)", name: "body", widget: "markdown" }
+
+  - name: articles_en
+    label: "English Articles"
+    folder: content/articles/en
+    create: true
+    extension: mdx
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "ID", name: "id", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Language", name: "language", widget: "hidden", default: "en" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - scheme-info
+          - eligibility
+          - application
+          - documents
+          - installments
+          - loan-info
+          - latest-updates
+          - notifications
+          - fraud-awareness
+          - faq
+      - { label: "Author", name: "author", widget: "string", default: "Editorial Desk, upkamalyojana.online" }
+      - { label: "Reviewer", name: "reviewer", widget: "string", required: false }
+      - label: "Editorial Status"
+        name: "status"
+        widget: "select"
+        options: [draft, review, verified, published, archived]
+        default: draft
+      - label: "Verification Status"
+        name: "verificationStatus"
+        widget: "select"
+        options: [verified, reported, awaiting_confirmation, outdated]
+        default: reported
+      - { label: "Created At", name: "createdAt", widget: "string" }
+      - { label: "Updated At", name: "updatedAt", widget: "string" }
+      - { label: "Published At", name: "publishedAt", widget: "string" }
+      - { label: "Verified At", name: "verifiedAt", widget: "string", required: false }
+      - { label: "Source IDs (from sources.json)", name: "sources", widget: "list" }
+      - { label: "Hindi Translation Slug", name: "translationSlug", widget: "string", required: false }
+      - { label: "Reading Time (minutes)", name: "readingTimeMinutes", widget: "number", default: 4 }
+      - { label: "Body (MDX)", name: "body", widget: "markdown" }
+
+  - name: structured_data
+    label: "Structured Content (JSON)"
+    files:
+      - label: "Government Sources"
+        name: "sources"
+        file: "content/sources.json"
+        fields:
+          - label: "Sources"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Issuing Authority", name: "issuingAuthority", widget: "string" }
+              - { label: "Source Type", name: "sourceType", widget: "select", options: [government_order, official_portal, cm_office, department_notice, press_release, news_report] }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Published Date", name: "publishedAt", widget: "string" }
+              - { label: "Accessed Date", name: "accessedAt", widget: "string" }
+              - { label: "Verification Status", name: "verificationStatus", widget: "select", options: [verified, reported, awaiting_confirmation, outdated] }
