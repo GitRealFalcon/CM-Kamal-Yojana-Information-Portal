@@ -114,7 +114,11 @@ export function HomePage({ language }: HomePageProps) {
             <div className="lg:col-span-6 min-w-0">
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FBF7EE]">
                 <picture>
-                  <source srcSet="/images/hero-editorial.webp" type="image/webp" />
+                  <source
+                    srcSet="/images/hero-editorial-480.webp 480w, /images/hero-editorial.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    type="image/webp"
+                  />
                   <img
                     src="/images/hero-editorial.jpg"
                     alt={
@@ -175,7 +179,11 @@ export function HomePage({ language }: HomePageProps) {
                 : `${OFFICIAL_SCHEME_NAME} is widely referred to as CM Kamal Yojana. The summary table below clearly separates reported parameters from confirmed official notifications.`}
             </p>
             <picture>
-              <source srcSet="/images/scheme-overview.webp" type="image/webp" />
+              <source
+                srcSet="/images/scheme-overview-480.webp 480w, /images/scheme-overview.webp 800w"
+                sizes="(max-width: 1023px) 100vw, 42vw"
+                type="image/webp"
+              />
               <img
                 src="/images/scheme-overview.jpg"
                 alt={
@@ -336,7 +344,11 @@ export function HomePage({ language }: HomePageProps) {
           <div className="grid grid-cols-1 gap-8 items-center lg:grid-cols-12">
             <div className="lg:col-span-6">
               <picture>
-                <source srcSet="/images/eligibility-guide.webp" type="image/webp" />
+                <source
+                  srcSet="/images/eligibility-guide-480.webp 480w, /images/eligibility-guide.webp 800w"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  type="image/webp"
+                />
                 <img
                   src="/images/eligibility-guide.jpg"
                   alt={
@@ -503,7 +515,11 @@ export function HomePage({ language }: HomePageProps) {
               {art.image ? (
                 <picture>
                   {art.image.endsWith('.jpg') ? (
-                    <source srcSet={art.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                    <source
+                      srcSet={`${art.image.replace(/\.jpg$/, '-480.webp')} 480w, ${art.image.replace(/\.jpg$/, '.webp')} 800w`}
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                      type="image/webp"
+                    />
                   ) : null}
                   <img
                     src={art.image}
