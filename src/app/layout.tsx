@@ -42,6 +42,8 @@ export default function RootLayout({
   return (
     <html lang="hi" className={`${inter.variable} ${notoDevanagari.variable}`}>
       <head>
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         {/* Google Tag Manager */}
         <script
           id="gtm-script"

@@ -87,11 +87,21 @@ export function ArticleView({ article, sources, related }: ArticleViewProps) {
 
           {article.image ? (
             <div className="mb-6 overflow-hidden rounded-xl border border-[#E2E8F0]">
-              <img
-                src={article.image}
-                alt={article.imageAlt ?? article.title}
-                className="h-auto w-full object-cover aspect-[16/9]"
-              />
+              <picture>
+                {article.image.endsWith('.jpg') ? (
+                  <source srcSet={article.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                ) : null}
+                <img
+                  src={article.image}
+                  alt={article.imageAlt ?? article.title}
+                  width={800}
+                  height={450}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  className="h-auto w-full object-cover aspect-[16/9]"
+                />
+              </picture>
             </div>
           ) : null}
 

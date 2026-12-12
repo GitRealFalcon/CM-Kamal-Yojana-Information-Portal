@@ -113,17 +113,23 @@ export function HomePage({ language }: HomePageProps) {
 
             <div className="lg:col-span-6 min-w-0">
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FBF7EE]">
-                <img
-                  src="/images/hero-editorial.jpg"
-                  alt={
-                    isHi
-                      ? 'उत्तर प्रदेश के सामुदायिक कार्यस्थल में सहयोग करती महिला उद्यमी'
-                      : 'Women entrepreneurs from Uttar Pradesh collaborating in a bright community workshop'
-                  }
-                  width={1280}
-                  height={720}
-                  className="h-auto w-full object-cover aspect-[16/9]"
-                />
+                <picture>
+                  <source srcSet="/images/hero-editorial.webp" type="image/webp" />
+                  <img
+                    src="/images/hero-editorial.jpg"
+                    alt={
+                      isHi
+                        ? 'उत्तर प्रदेश के सामुदायिक कार्यस्थल में सहयोग करती महिला उद्यमी'
+                        : 'Women entrepreneurs from Uttar Pradesh collaborating in a bright community workshop'
+                    }
+                    width={1024}
+                    height={576}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
+                    className="h-auto w-full object-cover aspect-[16/9]"
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -168,18 +174,22 @@ export function HomePage({ language }: HomePageProps) {
                 ? `${OFFICIAL_SCHEME_NAME_HI} (${OFFICIAL_SCHEME_NAME}) को बोलचाल में सीएम कमल योजना कहा जा रहा है। नीचे दी गई तालिका मीडिया रिपोर्टों में उपलब्ध जानकारी और उसकी सत्यापन स्थिति स्पष्ट करती है।`
                 : `${OFFICIAL_SCHEME_NAME} is widely referred to as CM Kamal Yojana. The summary table below clearly separates reported parameters from confirmed official notifications.`}
             </p>
-            <img
-              src="/images/scheme-overview.jpg"
-              alt={
-                isHi
-                  ? 'स्वरोजगार और व्यवसाय योजना देखती हुई महिला'
-                  : 'Indian woman reviewing her small-business notebook'
-              }
-              width={960}
-              height={540}
-              className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
-              loading="lazy"
-            />
+            <picture>
+              <source srcSet="/images/scheme-overview.webp" type="image/webp" />
+              <img
+                src="/images/scheme-overview.jpg"
+                alt={
+                  isHi
+                    ? 'स्वरोजगार और व्यवसाय योजना देखती हुई महिला'
+                    : 'Indian woman reviewing her small-business notebook'
+                }
+                width={800}
+                height={450}
+                className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
 
           <div className="lg:col-span-7 overflow-x-auto">
@@ -325,18 +335,22 @@ export function HomePage({ language }: HomePageProps) {
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-8 items-center lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <img
-                src="/images/eligibility-guide.jpg"
-                alt={
-                  isHi
-                    ? 'उत्तर प्रदेश की विविध आयु वर्ग की महिलाएं'
-                    : 'Diverse women from rural and urban Uttar Pradesh'
-                }
-                width={960}
-                height={540}
-                className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
-                loading="lazy"
-              />
+              <picture>
+                <source srcSet="/images/eligibility-guide.webp" type="image/webp" />
+                <img
+                  src="/images/eligibility-guide.jpg"
+                  alt={
+                    isHi
+                      ? 'उत्तर प्रदेश की विविध आयु वर्ग की महिलाएं'
+                      : 'Diverse women from rural and urban Uttar Pradesh'
+                  }
+                  width={800}
+                  height={450}
+                  className="rounded-xl border border-[#E2E8F0] w-full h-auto aspect-[16/9] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div className="lg:col-span-6">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-3">
@@ -487,12 +501,20 @@ export function HomePage({ language }: HomePageProps) {
               className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
             >
               {art.image ? (
-                <img
-                  src={art.image}
-                  alt={art.imageAlt ?? art.title}
-                  className="h-44 w-full object-cover border-b border-[#E2E8F0]"
-                  loading="lazy"
-                />
+                <picture>
+                  {art.image.endsWith('.jpg') ? (
+                    <source srcSet={art.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                  ) : null}
+                  <img
+                    src={art.image}
+                    alt={art.imageAlt ?? art.title}
+                    width={800}
+                    height={450}
+                    className="h-44 w-full object-cover border-b border-[#E2E8F0]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               ) : null}
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-2 flex items-center justify-between gap-2">
