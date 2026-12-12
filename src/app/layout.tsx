@@ -14,7 +14,7 @@ const inter = Inter({
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ['devanagari', 'latin'],
+  subsets: ['devanagari'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-noto-devanagari',
   display: 'swap',
@@ -43,7 +43,7 @@ export default function RootLayout({
     <html lang="hi" className={`${inter.variable} ${notoDevanagari.variable}`}>
       <head>
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         {/* Google Tag Manager */}
         <script
           id="gtm-script"

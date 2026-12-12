@@ -115,6 +115,11 @@ export function HomePage({ language }: HomePageProps) {
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FBF7EE]">
                 <picture>
                   <source
+                    srcSet="/images/hero-editorial-480.avif 480w, /images/hero-editorial.avif 1024w"
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    type="image/avif"
+                  />
+                  <source
                     srcSet="/images/hero-editorial-480.webp 480w, /images/hero-editorial.webp 1024w"
                     sizes="(max-width: 1023px) 100vw, 50vw"
                     type="image/webp"
@@ -179,6 +184,11 @@ export function HomePage({ language }: HomePageProps) {
                 : `${OFFICIAL_SCHEME_NAME} is widely referred to as CM Kamal Yojana. The summary table below clearly separates reported parameters from confirmed official notifications.`}
             </p>
             <picture>
+              <source
+                srcSet="/images/scheme-overview-480.avif 480w, /images/scheme-overview.avif 800w"
+                sizes="(max-width: 1023px) 100vw, 42vw"
+                type="image/avif"
+              />
               <source
                 srcSet="/images/scheme-overview-480.webp 480w, /images/scheme-overview.webp 800w"
                 sizes="(max-width: 1023px) 100vw, 42vw"
@@ -291,7 +301,7 @@ export function HomePage({ language }: HomePageProps) {
       </div>
 
       {/* 6 & 9. Important Benefits + Financial Assistance Timeline */}
-      <section className="bg-white border-y border-[#E2E8F0] py-12">
+      <section className="bg-white border-y border-[#E2E8F0] py-12 below-fold-section">
         <div className="container-editorial">
           <div className="max-w-2xl mb-6">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-2">
@@ -319,7 +329,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 7. Beneficiary Categories */}
-      <section className="container-editorial py-12">
+      <section className="container-editorial py-12 below-fold-section">
         <div className="max-w-2xl mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-2">
             {isHi ? 'संभावित लाभार्थी श्रेणियां' : 'Potential Beneficiary Categories'}
@@ -339,11 +349,16 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 8. Eligibility Overview */}
-      <section className="bg-white border-y border-[#E2E8F0] py-12">
+      <section className="bg-white border-y border-[#E2E8F0] py-12 below-fold-section">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-8 items-center lg:grid-cols-12">
             <div className="lg:col-span-6">
               <picture>
+                <source
+                  srcSet="/images/eligibility-guide-480.avif 480w, /images/eligibility-guide.avif 800w"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  type="image/avif"
+                />
                 <source
                   srcSet="/images/eligibility-guide-480.webp 480w, /images/eligibility-guide.webp 800w"
                   sizes="(max-width: 1023px) 100vw, 50vw"
@@ -388,7 +403,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 10 & 11. Application Process + Printable Documents */}
-      <section className="container-editorial py-12">
+      <section className="container-editorial py-12 below-fold-section">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-6">
             <h2 className="text-2xl font-bold text-[#16324F] mb-3">
@@ -437,7 +452,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 12. Latest Updates */}
-      <section className="bg-white border-y border-[#E2E8F0] py-12">
+      <section className="bg-white border-y border-[#E2E8F0] py-12 below-fold-section">
         <div className="container-editorial">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
@@ -494,7 +509,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 13. Detailed Information Articles */}
-      <section className="container-editorial py-12">
+      <section className="container-editorial py-12 below-fold-section">
         <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F] mb-1">
             {isHi ? 'विस्तृत जानकारी वाले लेख' : 'Detailed Editorial Guides'}
@@ -515,11 +530,18 @@ export function HomePage({ language }: HomePageProps) {
               {art.image ? (
                 <picture>
                   {art.image.endsWith('.jpg') ? (
-                    <source
-                      srcSet={`${art.image.replace(/\.jpg$/, '-480.webp')} 480w, ${art.image.replace(/\.jpg$/, '.webp')} 800w`}
-                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                      type="image/webp"
-                    />
+                    <>
+                      <source
+                        srcSet={`${art.image.replace(/\.jpg$/, '-480.avif')} 480w, ${art.image.replace(/\.jpg$/, '.avif')} 800w`}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        type="image/avif"
+                      />
+                      <source
+                        srcSet={`${art.image.replace(/\.jpg$/, '-480.webp')} 480w, ${art.image.replace(/\.jpg$/, '.webp')} 800w`}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        type="image/webp"
+                      />
+                    </>
                   ) : null}
                   <img
                     src={art.image}
@@ -557,7 +579,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 14. Frequently Asked Questions */}
-      <section className="bg-white border-y border-[#E2E8F0] py-12">
+      <section className="bg-white border-y border-[#E2E8F0] py-12 below-fold-section">
         <div className="container-editorial max-w-4xl">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#16324F]">
@@ -575,7 +597,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 15. Official Government Sources & Disclaimer */}
-      <section className="container-editorial py-12">
+      <section className="container-editorial py-12 below-fold-section">
         <h2 className="text-2xl font-bold text-[#16324F] mb-4">
           {isHi ? 'सत्यापित सरकारी स्रोत एवं प्रमुख संदर्भ' : 'Official Government Sources & References'}
         </h2>
