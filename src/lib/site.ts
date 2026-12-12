@@ -9,6 +9,8 @@ export const LAST_VERIFIED_DATE = '2026-12-12';
 export const LAST_VERIFIED_LABEL_HI = '12 दिसंबर 2026';
 export const LAST_VERIFIED_LABEL_EN = '12 December 2026';
 export const CONTACT_EMAIL = 'editorial@upkamalyojana.online';
+export const ADSENSE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-4999820798366261';
 
 export interface NavItem {
   labelHi: string;

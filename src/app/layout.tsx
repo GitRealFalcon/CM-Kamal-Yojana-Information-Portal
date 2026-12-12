@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
-import { SITE_URL } from '@/lib/site';
+import { ADSENSE_CLIENT_ID, SITE_URL } from '@/lib/site';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -40,6 +40,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="hi" className={`${inter.variable} ${notoDevanagari.variable}`}>
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased bg-[#F8FAFC] text-[#172033]">
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildWebSiteJsonLd()} />
