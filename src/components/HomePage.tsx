@@ -115,13 +115,13 @@ export function HomePage({ language }: HomePageProps) {
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FBF7EE]">
                 <picture>
                   <source
-                    srcSet="/images/hero-editorial-480.avif 480w, /images/hero-editorial.avif 1024w"
-                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    srcSet="/images/hero-editorial-480.avif 480w, /images/hero-editorial-640.avif 640w, /images/hero-editorial.avif 1024w"
+                    sizes="(max-width: 640px) 378px, (max-width: 1023px) 92vw, 50vw"
                     type="image/avif"
                   />
                   <source
-                    srcSet="/images/hero-editorial-480.webp 480w, /images/hero-editorial.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    srcSet="/images/hero-editorial-480.webp 480w, /images/hero-editorial-640.webp 640w, /images/hero-editorial.webp 1024w"
+                    sizes="(max-width: 640px) 378px, (max-width: 1023px) 92vw, 50vw"
                     type="image/webp"
                   />
                   <img
@@ -185,13 +185,13 @@ export function HomePage({ language }: HomePageProps) {
             </p>
             <picture>
               <source
-                srcSet="/images/scheme-overview-480.avif 480w, /images/scheme-overview.avif 800w"
-                sizes="(max-width: 1023px) 100vw, 42vw"
+                srcSet="/images/scheme-overview-480.avif 480w, /images/scheme-overview-640.avif 640w, /images/scheme-overview.avif 800w"
+                sizes="(max-width: 640px) 378px, (max-width: 1023px) 92vw, 42vw"
                 type="image/avif"
               />
               <source
-                srcSet="/images/scheme-overview-480.webp 480w, /images/scheme-overview.webp 800w"
-                sizes="(max-width: 1023px) 100vw, 42vw"
+                srcSet="/images/scheme-overview-480.webp 480w, /images/scheme-overview-640.webp 640w, /images/scheme-overview.webp 800w"
+                sizes="(max-width: 640px) 378px, (max-width: 1023px) 92vw, 42vw"
                 type="image/webp"
               />
               <img
@@ -597,7 +597,7 @@ export function HomePage({ language }: HomePageProps) {
       </section>
 
       {/* 15. Official Government Sources & Disclaimer */}
-      <section className="container-editorial py-12 below-fold-section">
+      <section className="container-editorial py-12">
         <h2 className="text-2xl font-bold text-[#16324F] mb-4">
           {isHi ? 'सत्यापित सरकारी स्रोत एवं प्रमुख संदर्भ' : 'Official Government Sources & References'}
         </h2>
