@@ -81,6 +81,15 @@
     "relatedArticleSlug": "farzi-website-se-bachav"
   },
   {
+    "id": "faq-hi-10",
+    "language": "hi",
+    "category": "application",
+    "question": "क्या सीएम कमल योजना का आधिकारिक पोर्टल लॉन्च हो गया है और आवेदन कैसे करें?",
+    "answer": "14 दिसंबर 2026 की मीडिया रिपोर्टों के अनुसार आधिकारिक पोर्टल https://cmkamal.up.gov.in/ लॉन्च किया गया है। आवेदन के लिए अधिकृत पंचायत सहायक, CSC या नगर निकाय केंद्र से संपर्क करें; कर्मचारी फॉर्म भरने/अपलोड करने में मदद करेंगे। कुछ रिपोर्टों में आवेदन 15 दिसंबर से शुरू बताया गया है, जबकि अन्य में अभियान 14–22 दिसंबर बताया गया है। जाने से पहले तारीख और प्रक्रिया आधिकारिक पोर्टल या स्थानीय अधिकृत केंद्र से जांचें।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-portal-launch-apply-2026"
+  },
+  {
     "id": "faq-en-1",
     "language": "en",
     "category": "general",
@@ -160,5 +169,32 @@
     "answer": "Never pay registration fees to private websites, agents, or personal UPI handles. Use only authorized Gram Panchayat Secretariats, CSCs, urban local body centres, or the official .gov.in portal. Report suspected fraud to India's cybercrime helpline 1930.",
     "verificationStatus": "verified",
     "relatedArticleSlug": "avoid-fake-websites-fraud-guide"
+  },
+  {
+    "id": "faq-en-10",
+    "language": "en",
+    "category": "application",
+    "question": "Has the official CM Kamal Yojana portal launched, and how should applicants apply?",
+    "answer": "Media reports dated 14 December 2026 state that the official portal https://cmkamal.up.gov.in/ has been launched. Applicants should contact an authorized Panchayat assistant, CSC or urban local body centre for form facilitation and upload. Reports differ slightly on the start date (14 or 15 December), so confirm the schedule with the official portal or local authorized centre.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-portal-launch-apply-2026"
+  },
+  {
+    "id": "faq-hi-11",
+    "language": "hi",
+    "category": "application",
+    "question": "सीएम कमल योजना के आवेदन के लिए कौन से दस्तावेज बताए गए हैं?",
+    "answer": "14 दिसंबर की लॉन्च रिपोर्ट में आधार कार्ड और वोटर आईडी को मुख्य दस्तावेज बताया गया है। जिन महिलाओं ने मतदाता सूची में नाम जुड़वाने के लिए फॉर्म-6 जमा किया है, वे उसकी रसीद प्रस्तुत कर सकती हैं। स्थानीय अधिकृत केंद्र से दस्तावेजों की अंतिम सूची की पुष्टि करें।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-portal-launch-apply-2026"
+  },
+  {
+    "id": "faq-en-11",
+    "language": "en",
+    "category": "documents",
+    "question": "Which documents are reported for the CM Kamal Yojana application?",
+    "answer": "The 14 December launch coverage identifies Aadhaar and Voter ID as the main documents. Women who have submitted Form 6 to add their names to the electoral roll may present its receipt. Confirm the final checklist with the authorized local centre.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-portal-launch-apply-2026"
   }
 ]

@@ -166,5 +166,33 @@
     "verificationStatus": "reported",
     "notes": "Business news coverage separating direct seed grant instalments from bank-linked collateral-free business loans.",
     "notesHi": "व्यापारिक समाचार रिपोर्ट जो सीधी अनुदान किस्तों और बैंक-आधारित गारंटी-मुक्त ऋण को अलग-अलग स्पष्ट करती है।"
+  },
+  {
+    "id": "amar-ujala-dec-14-portal-launch",
+    "title": "Amar Ujala: CM Kamal Yojana portal launch and application process",
+    "titleHi": "अमर उजाला: सीएम कमल योजना पोर्टल शुभारंभ और आवेदन प्रक्रिया",
+    "issuingAuthority": "Amar Ujala (Lucknow Bureau)",
+    "sourceType": "news_report",
+    "url": "https://today.amarujala.store/lucknow/yogi-adityanath-launch-of-cm-kamal-yojana-portal-three-crore-eligible-women-to-receive-direct-benefits-2026-12-14",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Reports the portal launch on 14 Dec 2026, application campaign through 22 Dec, Aadhaar and Voter ID (or Form 6 receipt) for the application, two ₹10,000 grant instalments with training before the second, and interest-free/collateral-free bank credit up to ₹10 lakh. News report, not a Government Order.",
+    "notesHi": "14 दिसंबर 2026 को पोर्टल शुभारंभ, 22 दिसंबर तक आवेदन अभियान, आधार और वोटर आईडी (या फॉर्म-6 रसीद), प्रशिक्षण के बाद दूसरी ₹10,000 अनुदान किस्त और ₹10 लाख तक ब्याज-मुक्त/गारंटी-मुक्त बैंक ऋण की रिपोर्ट। यह समाचार रिपोर्ट है, शासनादेश नहीं।"
+  },
+  {
+    "id": "aajtak-dec-14-application-dates",
+    "title": "Aaj Tak: CM Kamal Yojana portal and application schedule",
+    "titleHi": "आज तक: सीएम कमल योजना पोर्टल और आवेदन कार्यक्रम",
+    "issuingAuthority": "Aaj Tak",
+    "sourceType": "news_report",
+    "url": "https://www.aajtak.in/uttar-pradesh/story/cm-kamal-yojana-2026-online-apply-registration-10000-rupees-eligibility-wwwcmkamalupgovin-lclg-dskc-2721197-2026-12-14",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Reports portal launch on 14 Dec and applications from 15 Dec; this differs slightly from other 14 Dec coverage describing the campaign as 14–22 Dec. Readers should confirm dates with the official portal or authorized local centre.",
+    "notesHi": "14 दिसंबर पोर्टल शुभारंभ और 15 दिसंबर से आवेदन शुरू होने की रिपोर्ट। कुछ अन्य 14 दिसंबर की रिपोर्टों में अभियान 14–22 दिसंबर बताया गया है; तारीख अधिकृत केंद्र या आधिकारिक पोर्टल से जांचें।"
   }
 ]
