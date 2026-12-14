@@ -1,55 +1,139 @@
-import type { Metadata } from 'next';
-import { Mail, ShieldCheck } from 'lucide-react';
-import { PortalShell } from '@/components/PortalShell';
-import { Breadcrumb } from '@/components/Breadcrumb';
-import { buildMetadata } from '@/lib/seo';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { Phone, MessageCircle, MapPin, Clock, Mail, User, ExternalLink } from 'lucide-react';
+import { buildTelLink, buildWhatsAppLink } from '@/lib/business';
+import { getPublicServices, getPublicSettings } from '@/lib/csc-data';
+import { buildCscMetadata } from '@/lib/csc-seo';
+import { CscShell } from '@/components/csc/CscShell';
+import { EnquiryForm } from '@/components/csc/EnquiryForm';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Contact / संपर्क करें — CM Kamal Yojana Portal',
+export const dynamic = 'force-dynamic';
+
+export const metadata = buildCscMetadata({
+  title: 'Contact City Connect CSC — Moradabad | 9760440055',
   description:
-    'Contact the editorial team of upkamalyojana.online for factual corrections, official Government Order tips, or general editorial inquiries.',
+    'Contact City Connect CSC in Moradabad. Owner: MOHD KASEEM. Call or WhatsApp 9760440055 for PAN card, online forms, certificates, and digital services.',
   path: '/contact/',
-  language: 'hi',
+  lang: 'hi',
 });
 
-export default function ContactPage() {
-  return (
-    <PortalShell language="hi" alternateHref="/en/">
-      <div className="container-editorial py-10 max-w-4xl">
-        <Breadcrumb
-          items={[
-            { name: 'Home / मुख्य पृष्ठ', path: '/hi/' },
-            { name: 'Contact / संपर्क करें', path: '/contact/' },
-          ]}
-        />
-        <h1 className="text-3xl font-bold text-[#16324F] mb-4">
-          संपर्क करें / Contact Editorial Desk
-        </h1>
-        <p className="text-base text-[#475569] mb-6">
-          किसी तथ्यात्मक त्रुटि की सूचना, आधिकारिक शासनादेश (GO) लिंक साझा करने या संपादकीय प्रश्न के
-          लिए हमसे ईमेल द्वारा संपर्क करें।
-        </p>
+export default async function ContactPage() {
+  const [settings, services] = await Promise.all([
+    getPublicSettings(),
+    getPublicServices(),
+  ]);
+  const telHref = buildTelLink(settings.phone);
+  const waHref = buildWhatsAppLink(
+    settings.whatsapp,
+    'नमस्ते City Connect! मुझे आपसे संपर्क करना है।',
+  );
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
-          <div className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-[#14532D]" aria-hidden="true" />
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-lg font-bold text-[#14532D] underline hover:text-[#16324F]"
-            >
-              {CONTACT_EMAIL}
-            </a>
+  return (
+    <CscShell settings={settings}>
+      <section className="container-editorial py-10 md:py-14">
+        <div className="max-w-3xl mb-8">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2A44] mb-2">
+            संपर्क करें / Contact Us
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600">
+            किसी भी सेवा जानकारी, आवश्यक दस्तावेज़ सूची या उपलब्धता की पुष्टि के लिए संपर्क करें।
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
+              <div className="flex items-start gap-3">
+                <User className="h-5 w-5 text-[#0F4C81] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-slate-500">केंद्र / संचालक</p>
+                  <p className="font-bold text-[#0F2A44]">{settings.centreName} CSC</p>
+                  <p className="text-sm text-slate-700">{settings.ownerName}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone className="h-5 w-5 text-[#0F4C81] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-slate-500">मोबाइल / कॉल</p>
+                  <a href={telHref} className="text-base font-bold text-[#0F4C81] hover:underline">
+                    +91 {settings.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MessageCircle className="h-5 w-5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-slate-500">WhatsApp</p>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#15803D] hover:underline"
+                  >
+                    WhatsApp पर संदेश भेजें →
+                  </a>
+                </div>
+              </div>
+
+              {settings.email ? (
+                <div className="flex items-start gap-3">
+                  <Mail className="h-5 w-5 text-[#0F4C81] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs text-slate-500">ईमेल</p>
+                    <a href={`mailto:${settings.email}`} className="text-sm text-[#0F4C81] hover:underline">
+                      {settings.email}
+                    </a>
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-[#0F4C81] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-slate-500">पता / Address</p>
+                  <p className="text-sm text-slate-800">{settings.addressHi}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">{settings.addressEn}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="h-5 w-5 text-[#0F4C81] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-slate-500">कार्य समय / Business Hours</p>
+                  <p className="text-sm text-slate-800">{settings.businessHoursHi}</p>
+                </div>
+              </div>
+
+              {settings.googleMapsUrl ? (
+                <a
+                  href={settings.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#0F4C81] px-4 text-sm font-semibold text-[#0F4C81] hover:bg-blue-50"
+                >
+                  <span>Google Maps में खोलें</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
+              {settings.googleBusinessProfileUrl ? (
+                <a
+                  href={settings.googleBusinessProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <span>Google Business Profile</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
           </div>
-          <div className="rounded-lg border border-[#FDE68A] bg-[#FEF3C7] p-4 flex items-start gap-2.5 text-sm text-[#172033]">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-[#92400E] mt-0.5" aria-hidden="true" />
-            <p>
-              <strong>सुरक्षा सूचना / Privacy Reminder:</strong> कृपया ईमेल में अपना आधार नंबर, बैंक
-              खाता संख्या, पासवर्ड, ओटीपी या व्यक्तिगत दस्तावेज कभी न भेजें। हम आवेदन स्वीकार नहीं करते।
-            </p>
+
+          <div className="lg:col-span-7">
+            <EnquiryForm services={services} settings={settings} sourcePage="/contact/" />
           </div>
         </div>
-      </div>
-    </PortalShell>
+      </section>
+    </CscShell>
   );
 }

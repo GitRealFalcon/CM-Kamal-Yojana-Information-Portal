@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
-import { ADSENSE_CLIENT_ID, GTM_ID, SITE_URL } from '@/lib/site';
-import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
-import { JsonLd } from '@/components/JsonLd';
-import { AnalyticsTracker } from '@/components/AnalyticsTracker';
+import { SITE_URL } from '@/lib/business';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -23,11 +20,11 @@ const notoDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'मुख्यमंत्री कमल योजना — स्वतंत्र सूचना पोर्टल | upkamalyojana.online',
-    template: '%s | CM Kamal Yojana',
+    default: 'City Connect CSC — मुरादाबाद में डिजिटल सेवा एवं ऑनलाइन फॉर्म केंद्र',
+    template: '%s | City Connect CSC Moradabad',
   },
   description:
-    'Independent bilingual (Hindi & English) information portal covering Uttar Pradesh CM Kamal Yojana (Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana).',
+    'City Connect is a Common Service Centre (CSC) in Moradabad, Uttar Pradesh led by MOHD KASEEM. Get assistance for PAN card, online forms, certificates, government schemes, and printing services.',
   robots: {
     index: true,
     follow: true,
@@ -39,39 +36,40 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+
   return (
     <html lang="hi" className={`${inter.variable} ${notoDevanagari.variable}`}>
       <head>
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        {/* Google Tag Manager */}
-        <script
-          id="gtm-script"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
-        {/* End Google Tag Manager */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-          crossOrigin="anonymous"
-        />
+        {/* Consent-aware optional GTM / GA4 / Meta Pixel integration points */}
+        {gtmId ? (
+          <script
+            id="gtm-script"
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{if(localStorage.getItem('cc_cookie_consent')!=='accepted')return;}catch(e){return;}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');})();`,
+            }}
+          />
+        ) : null}
+        {ga4Id && !gtmId ? (
+          <script
+            id="ga4-script"
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{if(localStorage.getItem('cc_cookie_consent')!=='accepted')return;}catch(e){return;}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${ga4Id}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${ga4Id}',{anonymize_ip:true});})();`,
+            }}
+          />
+        ) : null}
+        {metaPixelId ? (
+          <script
+            id="meta-pixel-script"
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{if(localStorage.getItem('cc_cookie_consent')!=='accepted')return;}catch(e){return;}!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');})();`,
+            }}
+          />
+        ) : null}
       </head>
       <body className="antialiased bg-[#F8FAFC] text-[#172033]">
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
-        <AnalyticsTracker />
-        <JsonLd data={buildOrganizationJsonLd()} />
-        <JsonLd data={buildWebSiteJsonLd()} />
         {children}
       </body>
     </html>

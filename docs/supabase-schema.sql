@@ -1,119 +1,114 @@
--- OPTIONAL FUTURE SUPABASE POSTGRESQL SCHEMA
--- NOT CONNECTED IN V1 (the initial release is a static filesystem portal with zero database).
--- Review and apply only if dynamic editorial workflows are approved later.
+-- City Connect CSC Lead Generation Portal — Supabase PostgreSQL Schema
+-- Owner: MOHD KASEEM | City: Moradabad, Uttar Pradesh | Domain: cityconnectmbd.com
 
-CREATE TABLE public.profiles (
+-- 1. Admin profiles (linked to Supabase Auth users)
+CREATE TABLE IF NOT EXISTS public.csc_profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   full_name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('viewer', 'author', 'reviewer', 'admin')) DEFAULT 'viewer',
+  role TEXT NOT NULL CHECK (role IN ('admin', 'staff')) DEFAULT 'staff',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE public.sources (
+-- 2. Business & Homepage Settings (single-row editable config)
+CREATE TABLE IF NOT EXISTS public.csc_settings (
+  id TEXT PRIMARY KEY DEFAULT 'default',
+  centre_name TEXT NOT NULL DEFAULT 'City Connect',
+  owner_name TEXT NOT NULL DEFAULT 'MOHD KASEEM',
+  phone TEXT NOT NULL DEFAULT '9760440055',
+  whatsapp TEXT NOT NULL DEFAULT '919760440055',
+  email TEXT NOT NULL DEFAULT '',
+  website_url TEXT NOT NULL DEFAULT 'https://cityconnectmbd.com',
+  address_hi TEXT NOT NULL DEFAULT 'पता एडमिन पैनल से अपडेट करें, मुरादाबाद, उत्तर प्रदेश',
+  address_en TEXT NOT NULL DEFAULT 'Update full street address in Admin Panel, Moradabad, Uttar Pradesh',
+  google_maps_url TEXT NOT NULL DEFAULT '',
+  google_business_profile_url TEXT NOT NULL DEFAULT '',
+  business_hours_hi TEXT NOT NULL DEFAULT 'सोमवार–शनिवार: सुबह 9:30 से शाम 7:30 बजे (अपडेट करें)',
+  business_hours_en TEXT NOT NULL DEFAULT 'Mon–Sat: 9:30 AM – 7:30 PM (update in Admin)',
+  hero_headline_hi TEXT NOT NULL DEFAULT 'आपकी सभी डिजिटल सेवाएं, अब आपके अपने शहर में',
+  hero_headline_en TEXT NOT NULL DEFAULT 'All Your Digital & CSC Services, Right Here in Moradabad',
+  hero_subtitle_hi TEXT NOT NULL DEFAULT 'सिटी कनेक्ट (City Connect) मुरादाबाद में ऑनलाइन फॉर्म, प्रमाण पत्र, पैन कार्ड, सरकारी योजना सहायता और डिजिटल दस्तावेज़ सेवाओं के लिए आपका स्थानीय सेवा केंद्र है।',
+  hero_subtitle_en TEXT NOT NULL DEFAULT 'City Connect is your local digital service centre in Moradabad for online forms, certificates, PAN card assistance, scheme guidance, and document services.',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 3. Manageable CSC Services
+CREATE TABLE IF NOT EXISTS public.csc_services (
   id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,
-  title_hi TEXT,
-  issuing_authority TEXT NOT NULL,
-  source_type TEXT NOT NULL CHECK (source_type IN (
-    'government_order', 'official_portal', 'cm_office', 'department_notice', 'press_release', 'news_report'
+  slug TEXT UNIQUE NOT NULL,
+  category TEXT NOT NULL CHECK (category IN (
+    'identity', 'government_schemes', 'certificates', 'jobs_exams', 'banking_utility', 'document_services'
   )),
-  url TEXT NOT NULL,
-  document_number TEXT,
-  published_at DATE NOT NULL,
-  accessed_at DATE NOT NULL,
-  verification_status TEXT NOT NULL CHECK (verification_status IN (
-    'verified', 'reported', 'awaiting_confirmation', 'outdated'
-  )),
-  notes TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE public.articles (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug TEXT NOT NULL,
-  language TEXT NOT NULL CHECK (language IN ('hi', 'en')),
-  title TEXT NOT NULL,
-  description TEXT NOT NULL,
-  category TEXT NOT NULL,
-  body_mdx TEXT NOT NULL,
-  author_id UUID REFERENCES public.profiles(id),
-  reviewer_id UUID REFERENCES public.profiles(id),
-  editorial_status TEXT NOT NULL CHECK (editorial_status IN (
-    'draft', 'review', 'verified', 'published', 'archived'
-  )) DEFAULT 'draft',
-  verification_status TEXT NOT NULL CHECK (verification_status IN (
-    'verified', 'reported', 'awaiting_confirmation', 'outdated'
-  )) DEFAULT 'reported',
-  translation_slug TEXT,
-  published_at TIMESTAMPTZ,
-  verified_at TIMESTAMPTZ,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE (language, slug)
-);
-
-CREATE TABLE public.article_sources (
-  article_id UUID REFERENCES public.articles(id) ON DELETE CASCADE,
-  source_id TEXT REFERENCES public.sources(id) ON DELETE RESTRICT,
-  PRIMARY KEY (article_id, source_id)
-);
-
-CREATE TABLE public.notifications (
-  id TEXT PRIMARY KEY,
   title_hi TEXT NOT NULL,
   title_en TEXT NOT NULL,
-  summary_hi TEXT NOT NULL,
-  summary_en TEXT NOT NULL,
-  source_id TEXT REFERENCES public.sources(id),
-  verification_status TEXT NOT NULL CHECK (verification_status IN (
-    'verified', 'reported', 'awaiting_confirmation', 'outdated'
-  )),
-  published_at DATE NOT NULL
+  description_hi TEXT NOT NULL,
+  description_en TEXT NOT NULL,
+  icon_name TEXT NOT NULL DEFAULT 'FileText',
+  requires_authorization_note BOOLEAN NOT NULL DEFAULT false,
+  authorization_note_hi TEXT NOT NULL DEFAULT '',
+  authorization_note_en TEXT NOT NULL DEFAULT '',
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  is_popular BOOLEAN NOT NULL DEFAULT false,
+  sort_order INTEGER NOT NULL DEFAULT 100,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE public.faqs (
-  id TEXT PRIMARY KEY,
-  language TEXT NOT NULL CHECK (language IN ('hi', 'en')),
-  question TEXT NOT NULL,
-  answer TEXT NOT NULL,
-  verification_status TEXT NOT NULL,
-  related_article_slug TEXT
-);
-
-CREATE TABLE public.audit_logs (
+-- 4. Customer Lead Enquiries
+CREATE TABLE IF NOT EXISTS public.csc_enquiries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  actor_id UUID REFERENCES public.profiles(id),
-  action TEXT NOT NULL,
-  entity_type TEXT NOT NULL,
-  entity_id TEXT NOT NULL,
-  diff JSONB,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  customer_name TEXT NOT NULL CHECK (char_length(customer_name) BETWEEN 2 AND 100),
+  phone TEXT NOT NULL CHECK (phone ~ '^[6-9][0-9]{9}$'),
+  service_slug TEXT NOT NULL,
+  service_name TEXT NOT NULL,
+  preferred_contact TEXT NOT NULL CHECK (preferred_contact IN ('whatsapp', 'call')) DEFAULT 'whatsapp',
+  message TEXT NOT NULL DEFAULT '' CHECK (char_length(message) <= 600),
+  consent_given BOOLEAN NOT NULL CHECK (consent_given = true),
+  status TEXT NOT NULL CHECK (status IN ('new', 'contacted', 'in_progress', 'completed', 'cancelled')) DEFAULT 'new',
+  internal_notes TEXT NOT NULL DEFAULT '' CHECK (char_length(internal_notes) <= 1000),
+  source_page TEXT NOT NULL DEFAULT '/',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX IF NOT EXISTS idx_csc_enquiries_status ON public.csc_enquiries(status);
+CREATE INDEX IF NOT EXISTS idx_csc_enquiries_service ON public.csc_enquiries(service_slug);
+CREATE INDEX IF NOT EXISTS idx_csc_enquiries_created_at ON public.csc_enquiries(created_at DESC);
 
 -- Enable Row Level Security (RLS)
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.sources ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.articles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.article_sources ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.faqs ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.csc_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.csc_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.csc_services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.csc_enquiries ENABLE ROW LEVEL SECURITY;
 
--- Public read policies (published content only)
-CREATE POLICY "Public read published articles" ON public.articles
-  FOR SELECT USING (editorial_status IN ('verified', 'published'));
-
-CREATE POLICY "Public read sources" ON public.sources
+-- Public read access for non-sensitive settings & active services only
+CREATE POLICY "Public read csc_settings" ON public.csc_settings
   FOR SELECT USING (true);
 
-CREATE POLICY "Public read notifications" ON public.notifications
-  FOR SELECT USING (true);
+CREATE POLICY "Public read active csc_services" ON public.csc_services
+  FOR SELECT USING (is_active = true);
 
-CREATE POLICY "Public read faqs" ON public.faqs
-  FOR SELECT USING (true);
+-- Anonymous visitors may INSERT enquiries only (never SELECT/UPDATE/DELETE)
+CREATE POLICY "Public insert csc_enquiries" ON public.csc_enquiries
+  FOR INSERT WITH CHECK (consent_given = true);
 
--- Strict restriction: audit logs visible only to admins
-CREATE POLICY "Admins read audit logs" ON public.audit_logs
-  FOR SELECT USING (
-    EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+-- Admins can read/update/delete enquiries, services, and settings
+CREATE POLICY "Admins manage csc_enquiries" ON public.csc_enquiries
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.csc_profiles WHERE id = auth.uid() AND role = 'admin')
   );
+
+CREATE POLICY "Admins manage csc_services" ON public.csc_services
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.csc_profiles WHERE id = auth.uid() AND role = 'admin')
+  );
+
+CREATE POLICY "Admins manage csc_settings" ON public.csc_settings
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.csc_profiles WHERE id = auth.uid() AND role = 'admin')
+  );
+
+CREATE POLICY "Users read own profile" ON public.csc_profiles
+  FOR SELECT USING (id = auth.uid());
+
+-- Seed default settings row
+INSERT INTO public.csc_settings (id) VALUES ('default')
+ON CONFLICT (id) DO NOTHING;

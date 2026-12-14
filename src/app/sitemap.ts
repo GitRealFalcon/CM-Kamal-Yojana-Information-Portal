@@ -1,50 +1,34 @@
 import type { MetadataRoute } from 'next';
-import { getArticles } from '@/lib/content';
-import { LAST_VERIFIED_DATE, SITE_URL } from '@/lib/site';
+import { SITE_URL } from '@/lib/business';
+import { getPublicServices } from '@/lib/csc-data';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const services = await getPublicServices();
+  const now = new Date().toISOString();
+
   const staticRoutes = [
-    '/',
-    '/hi/',
-    '/hi/yojana/',
-    '/hi/patrata/',
-    '/hi/labh/',
-    '/hi/documents/',
-    '/hi/aavedan-prakriya/',
-    '/hi/latest-updates/',
-    '/hi/faq/',
-    '/en/',
-    '/en/scheme/',
-    '/en/eligibility/',
-    '/en/benefits/',
-    '/en/documents/',
-    '/en/how-to-apply/',
-    '/en/latest-updates/',
-    '/en/faq/',
-    '/about-us/',
-    '/contact/',
-    '/privacy-policy/',
-    '/disclaimer/',
-    '/editorial-policy/',
-    '/corrections-policy/',
+    { path: '/', priority: 1.0, freq: 'weekly' as const },
+    { path: '/services/', priority: 0.9, freq: 'weekly' as const },
+    { path: '/enquiry/', priority: 0.9, freq: 'monthly' as const },
+    { path: '/about/', priority: 0.7, freq: 'monthly' as const },
+    { path: '/contact/', priority: 0.8, freq: 'monthly' as const },
+    { path: '/privacy-policy/', priority: 0.4, freq: 'yearly' as const },
   ];
 
-  const articleRoutes = getArticles().map((art) => ({
-    url: `${SITE_URL}/${art.language}/articles/${art.slug}/`,
-    lastModified: art.updatedAt,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
-
   return [
-    ...staticRoutes.map((route) => ({
-      url: `${SITE_URL}${route}`,
-      lastModified: LAST_VERIFIED_DATE,
-      changeFrequency: route === '/' || route === '/hi/' || route === '/en/' ? ('daily' as const) : ('weekly' as const),
-      priority: route === '/' || route === '/hi/' || route === '/en/' ? 1.0 : 0.7,
+    ...staticRoutes.map((r) => ({
+      url: `${SITE_URL}${r.path}`,
+      lastModified: now,
+      changeFrequency: r.freq,
+      priority: r.priority,
     })),
-    ...articleRoutes,
+    ...services.map((srv) => ({
+      url: `${SITE_URL}/services/${srv.slug}/`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
   ];
 }

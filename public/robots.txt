@@ -1,6 +1,7 @@
-# robots.txt for https://upkamalyojana.online
+# robots.txt for City Connect CSC (cityconnectmbd.com)
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /api/
 
-Sitemap: https://upkamalyojana.online/sitemap.xml
+Sitemap: https://cityconnectmbd.com/sitemap.xml
