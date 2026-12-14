@@ -80,14 +80,14 @@ export default async function UpKamalYojanaDataPage() {
                 href="/hi/"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20"
               >
-                <span>हिंदी गाइड पोर्टल</span>
+                <span>CM KAMAL YOJANA अपनी पात्रता जानें</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/en/"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20"
               >
-                <span>English Guide Portal</span>
+                <span>CM KAMAL YOJANA Know Your Eligibility</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
