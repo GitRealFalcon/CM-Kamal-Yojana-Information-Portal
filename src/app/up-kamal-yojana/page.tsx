@@ -96,6 +96,82 @@ export default async function UpKamalYojanaDataPage() {
       </section>
 
       <div className="container-editorial py-10 space-y-12">
+        {/* Official Portal Registration Start Notice (from cmkamal.up.gov.in screenshot) */}
+        <section className="rounded-2xl border-2 border-[#0F4C81] bg-white p-6 sm:p-7 shadow-sm space-y-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 px-3 py-1 text-xs font-bold text-[#0F4C81] mb-2">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>आवश्यक सूचना · Official Portal Notice (14 Dec 2026)</span>
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F2A44]">
+                ऑनलाइन पंजीकरण कब शुरू होगा? — 15 दिसंबर 2026, सुबह 11:30 बजे
+              </h2>
+            </div>
+            <a
+              href="https://cmkamal.up.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0F4C81] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#0B3A63]"
+            >
+              <span>cmkamal.up.gov.in खोलें</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="rounded-xl border border-amber-300 bg-[#FEF3C7] p-4 text-sm text-[#78350F]">
+            <p className="font-bold mb-1">आधिकारिक पोर्टल पर प्रदर्शित सूचना:</p>
+            <p className="text-base font-semibold text-[#0F2A44]">
+              &ldquo;आवश्यक सूचना — इस योजना के लिए पंजीकरण दिनांक 15 दिसंबर 2026, पूर्वाह्न 11:30 से प्रारम्भ होगा।&rdquo;
+            </p>
+            <p className="mt-1 text-xs text-slate-700">
+              Registration opens on <strong>15 December 2026 at 11:30 AM</strong> exclusively on the official portal{' '}
+              <strong>https://cmkamal.up.gov.in/</strong>.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+              <h3 className="text-base font-bold text-[#0F2A44]">
+                आधिकारिक पोर्टल पर उपलब्ध आवेदन विकल्प
+              </h3>
+              <ul className="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+                <li>
+                  <strong>स्वयं आवेदन करना है:</strong> पात्र आवेदक आधिकारिक पोर्टल पर निर्धारित समय के बाद सीधे अपना पंजीकरण कर सकती हैं।
+                </li>
+                <li>
+                  <strong>किसी अन्य की सहायता से आवेदन:</strong> सहायता केंद्र (ग्राम पंचायत सचिवालय, CSC या नगर निकाय केंद्र) के माध्यम से भी प्रक्रिया उपलब्ध बताई गई है।
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+              <h3 className="text-base font-bold text-[#0F2A44]">
+                आधिकारिक पोर्टल पर प्रदर्शित 4 चरण (Phases)
+              </h3>
+              <ol className="space-y-1.5 text-sm text-slate-700 list-decimal pl-5">
+                <li><strong>चरण 01 — प्रारंभिक सहायता:</strong> वित्तीय सहायता / अनुदान। ₹10,000 की एकमुश्त सहायता (DBT के माध्यम से वितरण)।</li>
+                <li><strong>चरण 02 — प्रशिक्षण व सहायता:</strong> कौशल प्रशिक्षण एवं विस्तार सहायता (आधिकारिक पोर्टल के अनुसार)।</li>
+                <li><strong>चरण 03 — व्यवसाय प्रारंभ:</strong> नया छोटा व्यवसाय शुरू करने से संबंधित सहायता।</li>
+                <li><strong>चरण 04 — व्यवसाय विस्तार:</strong> उद्यम आगे बढ़ाने से संबंधित सहायता।</li>
+              </ol>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <h3 className="text-sm font-bold text-[#14532D] mb-2">
+              ऑनलाइन फॉर्म भरने से पहले तैयारी निर्देश (Instructions Before Applying)
+            </h3>
+            <ol className="space-y-1.5 text-sm text-slate-800 list-decimal pl-5">
+              <li>केवल <strong>https://cmkamal.up.gov.in/</strong> डोमेन की जांच करें — किसी निजी वेबसाइट या व्हाट्सऐप लिंक पर आधार/OTP न डालें।</li>
+              <li><strong>15 दिसंबर 2026 सुबह 11:30 बजे</strong> से पंजीकरण खुलने पर आवश्यक दस्तावेज़ तैयार रखें: आधार कार्ड, वोटर आईडी (या नाम लंबित होने पर फॉर्म-6 रसीद), DBT-सक्रिय बैंक पासबुक, पासपोर्ट फोटो और सक्रिय मोबाइल नंबर।</li>
+              <li>फॉर्म जमा करने से पहले नाम, जन्मतिथि, मोबाइल नंबर और बैंक खाता विवरण ध्यान से मिला लें।</li>
+              <li>सबमिट करने के बाद प्राप्त <strong>पंजीकरण संख्या / पावती रसीद</strong> सुरक्षित रखें।</li>
+              <li>यदि स्वयं फॉर्म भरने में कठिनाई हो, तो अपने नजदीकी ग्राम पंचायत सचिवालय, अधिकृत CSC (जैसे City Connect CSC, मुरादाबाद — 9760440055) या नगर निकाय केंद्र पर सहायता लें।</li>
+            </ol>
+          </div>
+        </section>
+
         {/* Independent Disclaimer */}
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 flex items-start gap-3 text-sm text-amber-950">
           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" aria-hidden="true" />
