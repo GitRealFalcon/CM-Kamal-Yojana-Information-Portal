@@ -26,9 +26,9 @@ import { CscShell } from '@/components/csc/CscShell';
 export const dynamic = 'force-static';
 
 export const metadata = buildCscMetadata({
-  title: 'UP Kamal Yojana Data Hub (14 Dec 2026) — संपूर्ण डेटा व सत्यापन | City Connect CSC',
+  title: 'APPLY CM KAMAL YOJANA — जानकारी, स्रोत एवं आवेदन सहायता | City Connect CSC',
   description:
-    'Complete structured dataset for UP CM Kamal Yojana as of 14 Dec 2026: cmkamal.up.gov.in portal launch, dates, ₹20,000 grant vs ₹5–10 lakh loan, eligibility categories, sources, updates, and bilingual guides.',
+    'Apply CM Kamal Yojana guidance & structured data as of 14 Dec 2026: cmkamal.up.gov.in portal launch, dates, ₹20,000 grant vs ₹5–10 lakh loan, eligibility categories, sources, updates, and bilingual guides.',
   path: '/up-kamal-yojana/',
   lang: 'hi',
 });
@@ -60,7 +60,7 @@ export default async function UpKamalYojanaDataPage() {
               <span>डेटा अद्यतन: 14 दिसंबर 2026 · Independent Data Hub</span>
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-white">
-              UP CM Kamal Yojana — संपूर्ण डेटा एवं सत्यापन डैशबोर्ड
+              APPLY CM KAMAL YOJANA — संपूर्ण जानकारी एवं आवेदन सहायता
             </h1>
             <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
               उत्तर प्रदेश मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (सीएम कमल योजना) के सभी

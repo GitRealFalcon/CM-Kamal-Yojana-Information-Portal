@@ -14,7 +14,7 @@ interface CscHeaderProps {
 const NAV_ITEMS = [
   { href: '/', label: 'होम / Home' },
   { href: '/services/', label: 'सेवाएं / Services' },
-  { href: '/up-kamal-yojana/', label: 'UP कमल योजना डेटा' },
+  { href: '/up-kamal-yojana/', label: 'APPLY CM KAMAL YOJANA' },
   { href: '/about/', label: 'हमारे बारे में' },
   { href: '/enquiry/', label: 'पूछताछ' },
   { href: '/contact/', label: 'संपर्क' },

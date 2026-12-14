@@ -43,7 +43,7 @@ export function CscFooter({ settings }: CscFooterProps) {
             <ul className="space-y-2 text-sm">
               <li><Link href="/" className="text-slate-200 hover:text-white hover:underline">होम / Home</Link></li>
               <li><Link href="/services/" className="text-slate-200 hover:text-white hover:underline">सेवाएं / Services</Link></li>
-              <li><Link href="/up-kamal-yojana/" className="text-amber-200 font-semibold hover:text-white hover:underline">UP कमल योजना डेटा हब</Link></li>
+              <li><Link href="/up-kamal-yojana/" className="text-amber-200 font-semibold hover:text-white hover:underline">APPLY CM KAMAL YOJANA</Link></li>
               <li><Link href="/enquiry/" className="text-slate-200 hover:text-white hover:underline">सेवा पूछताछ / Enquiry</Link></li>
               <li><Link href="/about/" className="text-slate-200 hover:text-white hover:underline">हमारे बारे में / About Us</Link></li>
               <li><Link href="/contact/" className="text-slate-200 hover:text-white hover:underline">संपर्क करें / Contact Us</Link></li>
