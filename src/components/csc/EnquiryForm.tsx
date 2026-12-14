@@ -3,7 +3,11 @@
 import { useState } from 'react';
 import { CheckCircle2, MessageCircle, Phone, ShieldCheck, AlertCircle } from 'lucide-react';
 import { buildTelLink, buildWhatsAppLink, type CscService, type SiteSettings } from '@/lib/business';
+import { sanitizeText } from '@/lib/csc-schemas';
+import { createBrowserSupabase } from '@/lib/supabase';
 import { trackEnquirySubmit, trackPhoneClick, trackWhatsAppClick } from '@/lib/analytics';
+
+const SENSITIVE_PATTERN = /\b\d{12}\b/;
 
 interface EnquiryFormProps {
   services: CscService[];
@@ -42,7 +46,13 @@ export function EnquiryForm({
     e.preventDefault();
     setError(null);
 
-    if (customerName.trim().length < 2) {
+    if (website.trim() !== '') {
+      setError('Spam detected.');
+      return;
+    }
+
+    const cleanName = sanitizeText(customerName, 100);
+    if (cleanName.length < 2) {
       setError('कृपया अपना पूरा नाम दर्ज करें (कम से कम 2 अक्षर)।');
       return;
     }
@@ -51,52 +61,57 @@ export function EnquiryForm({
       setError('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
       return;
     }
+    const cleanMessage = sanitizeText(message, 600);
+    if (SENSITIVE_PATTERN.test(cleanMessage)) {
+      setError('सुरक्षा के लिए कृपया फॉर्म में आधार नंबर या 12 अंकों का आईडी नंबर न लिखें।');
+      return;
+    }
     if (!consentGiven) {
       setError('कृपया संपर्क करने की सहमति (Consent) बॉक्स पर टिक करें।');
       return;
     }
 
+    const whatsappText = `नमस्ते City Connect! मुझे "${serviceName}" सेवा के लिए जानकारी चाहिए।\nनाम: ${cleanName}\nमोबाइल: ${cleanPhone}${cleanMessage ? `\nसंदेश: ${cleanMessage}` : ''}`;
+    const whatsappUrl = buildWhatsAppLink(settings.whatsapp, whatsappText);
+
     setSubmitting(true);
     try {
-      const res = await fetch('/api/enquiries/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customerName: customerName.trim(),
-          phone: cleanPhone,
-          serviceSlug,
-          serviceName,
-          preferredContact,
-          message: message.trim(),
-          consentGiven,
-          sourcePage,
-          website,
-        }),
-      });
-      const json = await res.json();
+      const db = createBrowserSupabase();
+      if (!db) {
+        setResult({
+          whatsappUrl,
+          stored: false,
+          message:
+            'ऑनलाइन डेटाबेस अभी कॉन्फ़िगर किया जा रहा है। कृपया नीचे दिए गए बटन से सीधे WhatsApp या कॉल पर अपना अनुरोध भेजें।',
+        });
+        return;
+      }
 
-      if (!res.ok) {
-        if (json?.configured === false && json?.whatsappUrl) {
-          setResult({
-            whatsappUrl: json.whatsappUrl,
-            stored: false,
-            message:
-              'ऑनलाइन डेटाबेस अभी कॉन्फ़िगर किया जा रहा है। कृपया नीचे दिए गए बटन से सीधे WhatsApp या कॉल पर अपना अनुरोध भेजें।',
-          });
-          return;
-        }
-        setError(json?.error || 'अनुरोध सबमिट नहीं हो सका। कृपया पुनः प्रयास करें।');
+      const { error: insertError } = await db.from('csc_enquiries').insert({
+        customer_name: cleanName,
+        phone: cleanPhone,
+        service_slug: sanitizeText(serviceSlug, 120),
+        service_name: sanitizeText(serviceName, 160),
+        preferred_contact: preferredContact,
+        message: cleanMessage,
+        consent_given: true,
+        status: 'new',
+        source_page: sanitizeText(sourcePage || '/', 120),
+      });
+
+      if (insertError) {
+        setResult({
+          whatsappUrl,
+          stored: false,
+          message:
+            'ऑनलाइन सबमिशन अभी उपलब्ध नहीं है। कृपया नीचे दिए गए बटन से सीधे WhatsApp या कॉल पर अपना अनुरोध भेजें।',
+        });
         return;
       }
 
       trackEnquirySubmit(serviceSlug, preferredContact);
       setResult({
-        whatsappUrl:
-          json.whatsappUrl ||
-          buildWhatsAppLink(
-            settings.whatsapp,
-            `नमस्ते City Connect! मुझे "${serviceName}" के लिए सहायता चाहिए।\nनाम: ${customerName.trim()}\nमोबाइल: ${cleanPhone}`,
-          ),
+        whatsappUrl,
         stored: true,
         message: 'आपका अनुरोध सफलतापूर्वक दर्ज हो गया है! हमारी टीम जल्द आपसे संपर्क करेगी।',
       });

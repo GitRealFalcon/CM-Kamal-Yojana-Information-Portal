@@ -1,5 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
+let browserClient: SupabaseClient | null = null;
+
 export function getSupabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || '';
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || '';
@@ -15,6 +17,18 @@ export function isSupabaseConfigured(): boolean {
 export function isSupabaseAdminConfigured(): boolean {
   const { url, serviceKey } = getSupabaseConfig();
   return Boolean(url && serviceKey);
+}
+
+export function createBrowserSupabase(): SupabaseClient | null {
+  if (typeof window === 'undefined') return null;
+  const { url, anonKey } = getSupabaseConfig();
+  if (!url || !anonKey) return null;
+  if (!browserClient) {
+    browserClient = createClient(url, anonKey, {
+      auth: { persistSession: true, autoRefreshToken: true },
+    });
+  }
+  return browserClient;
 }
 
 export function createAnonSupabase(): SupabaseClient | null {

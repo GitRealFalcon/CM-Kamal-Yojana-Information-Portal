@@ -1,16 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Lock, AlertCircle, ArrowLeft } from 'lucide-react';
+import { createBrowserSupabase } from '@/lib/supabase';
 
 interface AdminLoginFormProps {
   supabaseConfigured: boolean;
+  onSignedIn?: (email: string) => void;
 }
 
-export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
-  const router = useRouter();
+export function AdminLoginForm({ supabaseConfigured, onSignedIn }: AdminLoginFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -19,19 +19,40 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const db = createBrowserSupabase();
+    if (!db) {
+      setError('Supabase is not configured yet.');
+      return;
+    }
+
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/login/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+      const { data, error: signInError } = await db.auth.signInWithPassword({
+        email: email.trim(),
+        password,
       });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json?.error || 'Login failed.');
+      if (signInError || !data.user) {
+        setError('Invalid email or password.');
         return;
       }
-      router.refresh();
+
+      const { data: profile } = await db
+        .from('csc_profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .maybeSingle();
+
+      if (profile?.role !== 'admin') {
+        await db.auth.signOut();
+        setError('You do not have administrator access.');
+        return;
+      }
+
+      if (onSignedIn) {
+        onSignedIn(data.user.email || email.trim());
+      } else {
+        window.location.reload();
+      }
     } catch {
       setError('Network error. Please try again.');
     } finally {
@@ -56,9 +77,10 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
           <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1">
             <p className="font-bold">Supabase Setup Required</p>
             <p>
-              Set <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and{' '}
-              <code>SUPABASE_SERVICE_ROLE_KEY</code> in your environment, apply{' '}
-              <code>docs/supabase-schema.sql</code>, and create an admin user in <code>csc_profiles</code>.
+              Set <code>NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
+              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in your environment, apply{' '}
+              <code>docs/supabase-schema.sql</code>, and create an admin user in{' '}
+              <code>csc_profiles</code>.
             </p>
           </div>
         ) : null}

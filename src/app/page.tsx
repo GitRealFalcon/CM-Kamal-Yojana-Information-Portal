@@ -22,7 +22,7 @@ import { CscShell } from '@/components/csc/CscShell';
 import { ServiceIcon } from '@/components/csc/ServiceIcon';
 import { EnquiryForm } from '@/components/csc/EnquiryForm';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export const metadata = buildCscMetadata({
   title: 'City Connect CSC — मुरादाबाद में डिजिटल सेवा एवं ऑनलाइन फॉर्म केंद्र',

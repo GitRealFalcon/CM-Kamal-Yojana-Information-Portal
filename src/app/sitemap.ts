@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/business';
 import { getPublicServices } from '@/lib/csc-data';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const services = await getPublicServices();

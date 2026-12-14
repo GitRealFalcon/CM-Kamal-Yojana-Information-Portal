@@ -10,7 +10,7 @@ import { buildCscMetadata } from '@/lib/csc-seo';
 import { CscShell } from '@/components/csc/CscShell';
 import { ServiceIcon } from '@/components/csc/ServiceIcon';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export const metadata = buildCscMetadata({
   title: 'CSC Services in Moradabad — सभी डिजिटल सेवाएं | City Connect',

@@ -5,7 +5,7 @@ import { getPublicSettings } from '@/lib/csc-data';
 import { buildCscMetadata } from '@/lib/csc-seo';
 import { CscShell } from '@/components/csc/CscShell';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export const metadata = buildCscMetadata({
   title: 'About City Connect CSC — MOHD KASEEM | Moradabad',

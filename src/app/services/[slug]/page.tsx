@@ -9,7 +9,12 @@ import { ServiceIcon } from '@/components/csc/ServiceIcon';
 import { EnquiryForm } from '@/components/csc/EnquiryForm';
 import { JsonLd } from '@/components/JsonLd';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+
+export async function generateStaticParams() {
+  const services = await getPublicServices();
+  return services.map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata(context: {
   params: Promise<{ slug: string }>;
