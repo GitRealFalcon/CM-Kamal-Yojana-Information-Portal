@@ -5,9 +5,10 @@ export const SITE_NAME_HI = 'मुख्यमंत्री कमल यो�
 export const SITE_NAME_EN = 'CM Kamal Yojana';
 export const OFFICIAL_SCHEME_NAME = 'Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana';
 export const OFFICIAL_SCHEME_NAME_HI = 'मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना';
-export const LAST_VERIFIED_DATE = '2026-12-12';
-export const LAST_VERIFIED_LABEL_HI = '12 दिसंबर 2026';
-export const LAST_VERIFIED_LABEL_EN = '12 December 2026';
+export const OFFICIAL_PORTAL_URL = 'https://cmkamal.up.gov.in/';
+export const LAST_VERIFIED_DATE = '2026-12-14';
+export const LAST_VERIFIED_LABEL_HI = '14 दिसंबर 2026';
+export const LAST_VERIFIED_LABEL_EN = '14 December 2026';
 export const CONTACT_EMAIL = 'editorial@upkamalyojana.online';
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-4999820798366261';

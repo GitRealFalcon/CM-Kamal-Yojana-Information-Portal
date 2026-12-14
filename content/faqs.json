@@ -4,7 +4,7 @@
     "language": "hi",
     "category": "general",
     "question": "क्या upkamalyojana.online उत्तर प्रदेश सरकार की आधिकारिक वेबसाइट है?",
-    "answer": "नहीं। यह एक स्वतंत्र सूचना पोर्टल है जिसका उद्देश्य नागरिकों को सरल भाषा में सत्यापित और रिपोर्ट की गई जानकारी उपलब्ध कराना है। इस वेबसाइट पर कोई आवेदन जमा नहीं किया जा सकता और न ही कोई व्यक्तिगत दस्तावेज मांगा जाता है।",
+    "answer": "नहीं। यह एक स्वतंत्र सूचना पोर्टल है जिसका उद्देश्य नागरिकों को सरल भाषा में सत्यापित और रिपोर्ट की गई जानकारी उपलब्ध कराना है। इस वेबसाइट पर कोई आवेदन जमा नहीं किया जाता और न ही कोई आधार, बैंक विवरण या ओटीपी मांगा जाता है।",
     "verificationStatus": "verified",
     "relatedArticleSlug": "farzi-website-se-bachav"
   },
@@ -12,36 +12,72 @@
     "id": "faq-hi-2",
     "language": "hi",
     "category": "general",
-    "question": "सीएम कमल योजना का पूरा आधिकारिक नाम क्या है?",
+    "question": "सीएम कमल योजना का आधिकारिक पोर्टल कौन सा है?",
+    "answer": "14 दिसंबर 2026 की प्रमुख समाचार रिपोर्टों (एएनआई, अमर उजाला, लाइव हिंदुस्तान) के अनुसार आधिकारिक पोर्टल https://cmkamal.up.gov.in/ है। इसके अलावा राज्य सरकार के सत्यापित पोर्टल up.gov.in और upcmo.up.nic.in को भी देखें।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "adhikarik-portal-launch-aavedan-prakriya"
+  },
+  {
+    "id": "faq-hi-3",
+    "language": "hi",
+    "category": "application",
+    "question": "आवेदन की तिथि 14 दिसंबर है या 15 दिसंबर 2026?",
+    "answer": "मीडिया रिपोर्टों में यह अंतर इस कारण है: 14 दिसंबर 2026 को आधिकारिक पोर्टल लॉन्च और चरण-1 (14–15 दिसंबर) के ऑफलाइन अभियान की शुरुआत बताई गई है, जबकि कुछ रिपोर्टों में 15 दिसंबर को पोर्टल के माध्यम से ऑनलाइन/असिस्टेड आवेदन जमा होने की मुख्य शुरुआत तिथि कहा गया है। दूसरा चरण 21–22 दिसंबर 2026 रिपोर्ट किया गया है।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-taza-update-december-2026"
+  },
+  {
+    "id": "faq-hi-4",
+    "language": "hi",
+    "category": "general",
+    "question": "सीएम कमल योजना का पूरा नाम क्या है?",
     "answer": "मीडिया रिपोर्टों के अनुसार योजना का पूरा नाम 'मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना' (Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana) बताया गया है, जिसे बोलचाल में सीएम कमल योजना कहा जा रहा है।",
     "verificationStatus": "reported",
     "relatedArticleSlug": "cm-kamal-yojana-sampurn-jankari"
   },
   {
-    "id": "faq-hi-3",
+    "id": "faq-hi-5",
     "language": "hi",
     "category": "benefits",
     "question": "क्या ₹5 लाख से ₹10 लाख तक की राशि मुफ्त अनुदान है?",
-    "answer": "नहीं। रिपोर्टों के अनुसार केवल ₹20,000 (दो किस्तों में ₹10,000 + ₹10,000) की राशि अनुदान है। ₹5 लाख से ₹10 लाख तक की सुविधा ब्याज-मुक्त व गारंटी-मुक्त बैंक ऋण के रूप में बताई गई है, जिसका मूलधन बैंक को चुकाना होगा।",
+    "answer": "नहीं। रिपोर्टों के अनुसार केवल ₹20,000 (दो किस्तों में ₹10,000 + ₹10,000) की राशि अनुदान है। ₹5 लाख से ₹10 लाख तक की सुविधा ब्याज-मुक्त व गारंटी-मुक्त बैंक ऋण के रूप में बताई गई है, जिसका मूलधन तय शर्तों के अनुसार बैंक को चुकाना होगा।",
     "verificationStatus": "reported",
-    "relatedArticleSlug": "cm-kamal-yojana-sampurn-jankari"
+    "relatedArticleSlug": "bank-loan-jankari-10-lakh"
   },
   {
-    "id": "faq-hi-4",
+    "id": "faq-hi-6",
+    "language": "hi",
+    "category": "documents",
+    "question": "अगर वोटर आईडी नहीं है, तो क्या फॉर्म-6 की रसीद से आवेदन हो सकता है?",
+    "answer": "14 दिसंबर 2026 की कई मीडिया रिपोर्टों (जैसे लाइव हिंदुस्तान और यूपी तक) के अनुसार जिन पात्र महिलाओं का नाम मतदाता सूची में प्रक्रियाधीन है, वे निर्वाचन आयोग के फॉर्म-6 की पावती रसीद (acknowledgement receipt) प्रस्तुत कर सकती हैं। अंतिम स्वीकृति के लिए अपने ग्राम सचिवालय, CSC या नगर निकाय केंद्र पर पुष्टि करें।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "avashyak-dastavej-2026"
+  },
+  {
+    "id": "faq-hi-7",
+    "language": "hi",
+    "category": "benefits",
+    "question": "पहली ₹10,000 की किस्त कब तक आने की रिपोर्ट है?",
+    "answer": "एएनआई न्यूज़ व द हिंदू सहित समाचार रिपोर्टों में पात्र आवेदकों को DBT के माध्यम से पहली ₹10,000 किस्त 25 दिसंबर 2026 से पहले (पूर्व प्रधानमंत्री अटल बिहारी वाजपेयी की जयंती तक) भेजने के सरकारी लक्ष्य का उल्लेख किया गया है। वास्तविक भुगतान तिथि सत्यापन और आधिकारिक निर्देशों पर निर्भर करेगी।",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "anudan-kist-jankari-2026"
+  },
+  {
+    "id": "faq-hi-8",
     "language": "hi",
     "category": "eligibility",
     "question": "सीएम कमल योजना में पात्रता की संभावित आयु सीमा क्या है?",
-    "answer": "प्रमुख समाचार रिपोर्टों में 18 से 60 वर्ष की आयु सीमा और उत्तर प्रदेश की पंजीकृत महिला मतदाता होने की बात कही गई है। अंतिम पात्रता नियम आधिकारिक शासनादेश (GO) जारी होने पर ही तय माने जाएंगे।",
+    "answer": "प्रमुख समाचार रिपोर्टों में 18 से 60 वर्ष की आयु सीमा और उत्तर प्रदेश की पंजीकृत महिला मतदाता होने की बात कही गई है। नियमित सरकारी कर्मचारियों व आयकरदाताओं को बाहर रखे जाने की रिपोर्ट है। अंतिम नियम आधिकारिक दिशानिर्देशों से ही तय होंगे।",
     "verificationStatus": "reported",
     "relatedArticleSlug": "patrata-niyam-2026"
   },
   {
-    "id": "faq-hi-5",
+    "id": "faq-hi-9",
     "language": "hi",
     "category": "application",
-    "question": "क्या अभी ऑनलाइन आवेदन फॉर्म भरने का आधिकारिक पोर्टल शुरू हो गया है?",
-    "answer": "12 दिसंबर 2026 तक किसी अलग समर्पित ऑनलाइन आवेदन पोर्टल की आधिकारिक पुष्टि नहीं हुई है। रिपोर्टों के अनुसार ग्राम सचिवालय, सीएससी या स्थानीय निकायों के माध्यम से ऑफलाइन प्रक्रिया संचालित हो सकती है। किसी भी संदिग्ध लिंक पर पैसे या ओटीपी न दें।",
-    "verificationStatus": "awaiting_confirmation",
+    "question": "क्या आवेदन के लिए किसी को शुल्क देना जरूरी है?",
+    "answer": "किसी भी निजी वेबसाइट, दलाल या अज्ञात यूपीआई आईडी पर आवेदन शुल्क न भेजें। ग्राम पंचायत सचिवालय, सीएससी या नगर निकाय के अधिकृत केंद्रों पर केवल आधिकारिक नियम के अनुसार ही प्रक्रिया पूरी करें। ठगी होने पर 1930 पर शिकायत करें।",
+    "verificationStatus": "verified",
     "relatedArticleSlug": "farzi-website-se-bachav"
   },
   {
@@ -57,36 +93,72 @@
     "id": "faq-en-2",
     "language": "en",
     "category": "general",
+    "question": "What is the official portal for CM Kamal Yojana?",
+    "answer": "Major news reports on 14 December 2026 (ANI News, Amar Ujala, Live Hindustan) identify https://cmkamal.up.gov.in/ as the official portal launched by the UP government. You can also check up.gov.in and upcmo.up.nic.in for state announcements.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "official-portal-launch-application-process"
+  },
+  {
+    "id": "faq-en-3",
+    "language": "en",
+    "category": "application",
+    "question": "Do applications start on 14 December or 15 December 2026?",
+    "answer": "The discrepancy arises from how outlets report the launch vs. submissions: 14 December 2026 marks the reported portal launch and start of Phase 1 offline collection (Dec 14–15), while several reports cite 15 December as the start of portal-assisted form submissions. Phase 2 is reported for 21–22 December 2026.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "cm-kamal-yojana-latest-update-december-2026"
+  },
+  {
+    "id": "faq-en-4",
+    "language": "en",
+    "category": "general",
     "question": "What is the full name of CM Kamal Yojana?",
     "answer": "According to national news reports, the scheme is named Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana, widely referred to as CM Kamal Yojana.",
     "verificationStatus": "reported",
     "relatedArticleSlug": "cm-kamal-yojana-complete-guide"
   },
   {
-    "id": "faq-en-3",
+    "id": "faq-en-5",
     "language": "en",
     "category": "benefits",
     "question": "Is the ₹5 lakh to ₹10 lakh amount a free grant?",
     "answer": "No. Reports distinguish the two: ₹20,000 (two instalments of ₹10,000 each) is reported as a direct grant, while ₹5 lakh to ₹10 lakh is reported as an interest-free, collateral-free institutional bank loan whose principal must be repaid.",
     "verificationStatus": "reported",
-    "relatedArticleSlug": "cm-kamal-yojana-complete-guide"
+    "relatedArticleSlug": "bank-loan-details-10-lakh"
   },
   {
-    "id": "faq-en-4",
+    "id": "faq-en-6",
+    "language": "en",
+    "category": "documents",
+    "question": "Can applicants awaiting voter-list inclusion use a Form 6 receipt?",
+    "answer": "Several Hindi news reports on 14 December 2026 (including Live Hindustan and UP Tak) report that eligible women awaiting voter-list inclusion may submit the Election Commission Form 6 acknowledgement receipt. Always confirm acceptance at your local Gram Secretariat, CSC, or urban local body centre.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "required-documents-2026"
+  },
+  {
+    "id": "faq-en-7",
+    "language": "en",
+    "category": "benefits",
+    "question": "When is the first ₹10,000 instalment targeted for transfer?",
+    "answer": "News reports including ANI News and The Hindu cite a government target to transfer the first ₹10,000 instalment via DBT before 25 December 2026. Actual credit depends on application verification and official disbursement schedules.",
+    "verificationStatus": "reported",
+    "relatedArticleSlug": "grant-instalments-guide-2026"
+  },
+  {
+    "id": "faq-en-8",
     "language": "en",
     "category": "eligibility",
     "question": "What are the reported eligibility criteria?",
-    "answer": "Major news reports mention UP residency, registered woman voter status, and age between 18 and 60 years, excluding regular government employees. Final rules will only be confirmed once the official Government Order (GO) is released.",
+    "answer": "Major news reports mention UP residency, registered woman voter status, and age between 18 and 60 years, excluding regular government employees and income-tax payers. Verify final rules through official government guidelines.",
     "verificationStatus": "reported",
     "relatedArticleSlug": "eligibility-rules-2026"
   },
   {
-    "id": "faq-en-5",
+    "id": "faq-en-9",
     "language": "en",
     "category": "application",
-    "question": "Has an official online registration portal launched yet?",
-    "answer": "As of 12 December 2026, no dedicated official online registration portal is confirmed. Reports suggest offline facilitation through Gram Sachivalayas, CSCs, and urban local body offices. Always verify links via up.gov.in.",
-    "verificationStatus": "awaiting_confirmation",
+    "question": "Should I pay fees to any private website or agent to apply?",
+    "answer": "Never pay registration fees to private websites, agents, or personal UPI handles. Use only authorized Gram Panchayat Secretariats, CSCs, urban local body centres, or the official .gov.in portal. Report suspected fraud to India's cybercrime helpline 1930.",
+    "verificationStatus": "verified",
     "relatedArticleSlug": "avoid-fake-websites-fraud-guide"
   }
 ]

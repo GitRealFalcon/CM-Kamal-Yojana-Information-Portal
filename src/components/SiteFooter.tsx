@@ -95,6 +95,17 @@ export function SiteFooter({ language }: SiteFooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <a
+                  href="https://cmkamal.up.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white hover:underline"
+                >
+                  <span>cmkamal.up.gov.in</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://up.gov.in/"
                   target="_blank"
                   rel="noopener noreferrer"
