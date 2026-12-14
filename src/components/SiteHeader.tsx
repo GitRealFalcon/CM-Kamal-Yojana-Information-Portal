@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Globe, ShieldAlert } from 'lucide-react';
+import { Menu, X, Globe, ShieldAlert, Home } from 'lucide-react';
 import type { Language } from '@/lib/schemas';
 import {
   PRIMARY_NAV,
@@ -26,7 +26,7 @@ export function SiteHeader({ language, alternateHref }: SiteHeaderProps) {
 
   const targetLang: Language = language === 'hi' ? 'en' : 'hi';
   const switchHref = alternateHref ?? getAlternatePath(pathname, targetLang);
-  const homeHref = language === 'hi' ? '/hi/' : '/en/';
+  const homeHref = '/';
 
   const isActive = (href: string) => {
     const cleanPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
@@ -100,6 +100,14 @@ export function SiteHeader({ language, alternateHref }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md bg-[#16324F] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] whitespace-nowrap"
+          >
+            <Home className="h-4 w-4" aria-hidden="true" />
+            <span>{language === 'hi' ? 'होम' : 'Home'}</span>
+          </Link>
+
           <Link
             href={switchHref}
             hrefLang={targetLang}
