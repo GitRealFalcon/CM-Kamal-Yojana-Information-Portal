@@ -17,10 +17,10 @@
     ],
     "benefitsHi": "संभावित रूप से दो किस्तों में ₹20,000 का अनुदान और आगे व्यवसाय विस्तार हेतु ₹5–10 लाख तक का बैंक ऋण।",
     "benefitsEn": "Reportedly eligible for ₹20,000 grant in two instalments plus access to ₹5–10 lakh collateral-free, interest-free bank loans.",
-    "documentsHi": ["आधार कार्ड (पहचान हेतु संभावित)", "वोटर आईडी कार्ड", "बैंक पासबुक", "SHG सदस्यता प्रमाण (यदि लागू हो)"],
-    "documentsEn": ["Aadhaar card (likely for ID)", "Voter ID card", "Bank passbook", "SHG membership record (if applicable)"],
+    "documentsHi": ["आधार कार्ड (पहचान हेतु)", "वोटर आईडी कार्ड (या फॉर्म-6 रसीद, रिपोर्ट के अनुसार)", "बैंक पासबुक", "SHG सदस्यता प्रमाण (यदि लागू हो)"],
+    "documentsEn": ["Aadhaar card", "Voter ID card (or Form 6 receipt, as reported)", "Bank passbook", "SHG membership record (if applicable)"],
     "verificationStatus": "reported",
-    "sourceIds": ["the-hindu-dec-2026", "newsonair-dec-2026"],
+    "sourceIds": ["the-hindu-dec-2026", "newsonair-dec-2026", "live-hindustan-dec-14-2026"],
     "relatedArticleHi": "patrata-niyam-2026",
     "relatedArticleEn": "eligibility-rules-2026"
   },
@@ -117,10 +117,10 @@
     ],
     "benefitsHi": "रिपोर्टों के अनुसार ₹10,000 + ₹10,000 का संभावित अनुदान और कौशल प्रशिक्षण के बाद बैंक ऋण विकल्प।",
     "benefitsEn": "Reportedly ₹10,000 + ₹10,000 phased grant and optional bank loan support post training.",
-    "documentsHi": ["आधार कार्ड (पहचान हेतु)", "वोटर आईडी कार्ड", "बैंक पासबुक", "पासपोर्ट साइज फोटो", "निवास प्रमाण"],
-    "documentsEn": ["Aadhaar card", "Voter ID card", "Bank passbook", "Passport-size photos", "Proof of residence"],
+    "documentsHi": ["आधार कार्ड", "वोटर आईडी कार्ड (या फॉर्म-6 रसीद, रिपोर्ट के अनुसार)", "बैंक पासबुक", "पासपोर्ट साइज फोटो", "निवास प्रमाण"],
+    "documentsEn": ["Aadhaar card", "Voter ID card (or Form 6 receipt, as reported)", "Bank passbook", "Passport-size photos", "Proof of residence"],
     "verificationStatus": "reported",
-    "sourceIds": ["newsonair-dec-2026", "indian-express-dec-2026"],
+    "sourceIds": ["newsonair-dec-2026", "indian-express-dec-2026", "aaj-tak-dec-14-2026"],
     "relatedArticleHi": "cm-kamal-yojana-sampurn-jankari",
     "relatedArticleEn": "cm-kamal-yojana-complete-guide"
   }
