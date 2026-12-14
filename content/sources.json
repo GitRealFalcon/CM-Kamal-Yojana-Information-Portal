@@ -1,5 +1,19 @@
 [
   {
+    "id": "cmkamal-official-portal",
+    "title": "CM Kamal Yojana Official Government Portal (cmkamal.up.gov.in)",
+    "titleHi": "सीएम कमल योजना आधिकारिक सरकारी पोर्टल (cmkamal.up.gov.in)",
+    "issuingAuthority": "Government of Uttar Pradesh",
+    "sourceType": "official_portal",
+    "url": "https://cmkamal.up.gov.in/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Cited by ANI News, Jagran Josh, Amar Ujala, and Live Hindustan as the official portal launched by CM Yogi Adityanath on 14 December 2026. Live portal HTML/GO PDF could not be directly fetched in this audit environment; detailed operational terms remain marked awaiting confirmation until verified directly.",
+    "notesHi": "एएनआई न्यूज़, जागरण जोश, अमर उजाला और लाइव हिंदुस्तान की रिपोर्टों में 14 दिसंबर 2026 को लॉन्च किए गए आधिकारिक पोर्टल के रूप में उद्धृत। इस ऑडिट वातावरण में लाइव पोर्टल/शासनादेश PDF का सीधा निरीक्षण संभव नहीं हुआ; इसलिए विस्तृत परिचालन नियम सीधे सत्यापित होने तक 'मीडिया रिपोर्ट'/'पुष्टि लंबित' रखे गए हैं।"
+  },
+  {
     "id": "up-gov-portal",
     "title": "Official Portal of the Government of Uttar Pradesh",
     "titleHi": "उत्तर प्रदेश सरकार का आधिकारिक पोर्टल",
@@ -8,7 +22,7 @@
     "url": "https://up.gov.in/",
     "documentNumber": null,
     "publishedAt": "2026-12-01",
-    "accessedAt": "2026-12-12",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "verified",
     "notes": "Official state government portal where formal Government Orders (GOs) and departmental links should be verified.",
     "notesHi": "उत्तर प्रदेश सरकार का मुख्य पोर्टल, जहाँ आधिकारिक शासनादेश (GO) और विभागीय लिंक की पुष्टि की जानी चाहिए।"
@@ -22,7 +36,7 @@
     "url": "https://upcmo.up.nic.in/",
     "documentNumber": null,
     "publishedAt": "2026-12-01",
-    "accessedAt": "2026-12-12",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "verified",
     "notes": "Official portal for CM Office press releases and announcements.",
     "notesHi": "मुख्यमंत्री कार्यालय की आधिकारिक घोषणाओं और प्रेस विज्ञप्तियों का पोर्टल।"
@@ -36,10 +50,24 @@
     "url": "https://www.newsonair.gov.in/",
     "documentNumber": null,
     "publishedAt": "2026-12-10",
-    "accessedAt": "2026-12-12",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "reported",
     "notes": "Public broadcaster report mentioning ₹20,000 grant in two instalments, ₹5–10 lakh interest-free collateral-free bank loans, and 18–60 age range (reported).",
     "notesHi": "सार्वजनिक प्रसारक की रिपोर्ट जिसमें दो किस्तों में ₹20,000 अनुदान, ₹5–10 लाख ब्याज-मुक्त व गारंटी-मुक्त बैंक ऋण तथा 18–60 वर्ष आयु सीमा का उल्लेख है।"
+  },
+  {
+    "id": "ani-dec-14-2026",
+    "title": "ANI News: UP CM Yogi Adityanath Launches CM Kamal Yojana Portal on 14 Dec 2026",
+    "titleHi": "एएनआई न्यूज़: यूपी के मुख्यमंत्री योगी आदित्यनाथ ने 14 दिसंबर 2026 को सीएम कमल योजना पोर्टल लॉन्च किया",
+    "issuingAuthority": "ANI News",
+    "sourceType": "news_report",
+    "url": "https://www.aninews.in/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Reports official portal launch (cmkamal.up.gov.in) in Lucknow on 14 December 2026, registration start on 15 December 2026, ₹10,000 first instalment target before 25 December 2026, and second ₹10,000 instalment after skill training.",
+    "notesHi": "14 दिसंबर 2026 को लखनऊ में पोर्टल (cmkamal.up.gov.in) लॉन्च, 15 दिसंबर 2026 से आवेदन शुरू होने, 25 दिसंबर 2026 से पहले पहली ₹10,000 किस्त भेजने के लक्ष्य और प्रशिक्षण के बाद दूसरी ₹10,000 किस्त की रिपोर्ट।"
   },
   {
     "id": "the-hindu-dec-2026",
@@ -49,11 +77,11 @@
     "sourceType": "news_report",
     "url": "https://www.thehindu.com/",
     "documentNumber": null,
-    "publishedAt": "2026-12-10",
-    "accessedAt": "2026-12-12",
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "reported",
-    "notes": "National newspaper report noting target reach of over 3 crore women voters, SHG/pension/contractual inclusions, and offline facilitation via local bodies.",
-    "notesHi": "राष्ट्रीय समाचार पत्र की रिपोर्ट जिसमें 3 करोड़ से अधिक महिला मतदाताओं के लक्ष्य और संभावित लाभार्थी श्रेणियों का उल्लेख है।"
+    "notes": "National newspaper report noting target reach of over 3 crore women voters, SHG/pension/contractual inclusions, offline facilitation via local bodies, and Dec 14–22 campaign window targeting first instalment by Dec 25, 2026.",
+    "notesHi": "राष्ट्रीय समाचार पत्र की रिपोर्ट जिसमें 3 करोड़ से अधिक महिला मतदाताओं के लक्ष्य, संभावित लाभार्थी श्रेणियों और 14–22 दिसंबर अभियान व 25 दिसंबर लक्ष्य का उल्लेख है।"
   },
   {
     "id": "indian-express-dec-2026",
@@ -63,11 +91,67 @@
     "sourceType": "news_report",
     "url": "https://indianexpress.com/",
     "documentNumber": null,
-    "publishedAt": "2026-12-10",
-    "accessedAt": "2026-12-12",
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "reported",
-    "notes": "News report covering UP residency, registered voter condition, and reported exclusions such as regular government employees.",
-    "notesHi": "समाचार रिपोर्ट जिसमें यूपी निवास, मतदाता पंजीकरण और नियमित सरकारी कर्मचारियों के अपवर्जन का उल्लेख है।"
+    "notes": "News report covering UP residency, registered voter condition, and reported exclusions such as regular government employees and income-tax payers.",
+    "notesHi": "समाचार रिपोर्ट जिसमें यूपी निवास, मतदाता पंजीकरण और नियमित सरकारी कर्मचारियों व आयकरदाताओं के अपवर्जन का उल्लेख है।"
+  },
+  {
+    "id": "amar-ujala-dec-14-2026",
+    "title": "Amar Ujala: CM Kamal Yojana Portal Launch, Campaign Dates & Form Details",
+    "titleHi": "अमर उजाला: सीएम कमल योजना पोर्टल लॉन्च, अभियान तिथियां और फॉर्म विवरण",
+    "issuingAuthority": "Amar Ujala",
+    "sourceType": "news_report",
+    "url": "https://www.amarujala.com/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Hindi news coverage reporting cmkamal.up.gov.in launch, phased December 14–22 campaign, ₹20,000 total assistance in two instalments, and facilitation through local centres.",
+    "notesHi": "हिंदी समाचार रिपोर्ट जिसमें cmkamal.up.gov.in पोर्टल लॉन्च, 14–22 दिसंबर चरणबद्ध अभियान, दो किस्तों में ₹20,000 अनुदान और स्थानीय केंद्रों के माध्यम से आवेदन का उल्लेख है।"
+  },
+  {
+    "id": "aaj-tak-dec-14-2026",
+    "title": "Aaj Tak / UP Tak: CM Kamal Yojana Application, Form 6 & Documents Reporting",
+    "titleHi": "आज तक / यूपी तक: सीएम कमल योजना आवेदन, फॉर्म 6 और दस्तावेज रिपोर्ट",
+    "issuingAuthority": "Aaj Tak (India Today Group)",
+    "sourceType": "news_report",
+    "url": "https://www.aajtak.in/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Reports Aadhaar and Voter ID requirements, plus Form 6 acknowledgement receipt option for eligible women awaiting voter-list inclusion.",
+    "notesHi": "आधार कार्ड और वोटर आईडी की आवश्यकता तथा मतदाता सूची में नाम प्रक्रियाधीन होने पर फॉर्म-6 की रसीद के विकल्प से संबंधित रिपोर्ट।"
+  },
+  {
+    "id": "live-hindustan-dec-14-2026",
+    "title": "Live Hindustan: Phase-wise Campaign & Form 6 Receipt Clarification",
+    "titleHi": "लाइव हिंदुस्तान: चरणबद्ध अभियान और फॉर्म-6 रसीद पर रिपोर्ट",
+    "issuingAuthority": "Live Hindustan",
+    "sourceType": "news_report",
+    "url": "https://www.livehindustan.com/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Details Gram Panchayat Secretariat, CSC, and urban local body submission workflow, Form 6 receipt reporting, and first ₹10,000 transfer target before 25 December 2026.",
+    "notesHi": "ग्राम पंचायत सचिवालय, सीएससी व नगर निकाय केंद्रों के माध्यम से आवेदन, फॉर्म-6 रसीद और 25 दिसंबर 2026 से पहले ₹10,000 पहली किस्त के लक्ष्य का विवरण।"
+  },
+  {
+    "id": "ndtv-dec-14-2026",
+    "title": "NDTV Hindi: Phase 1 (14–15 Dec) & Phase 2 (21–22 Dec) Registration Window & Grant vs Loan",
+    "titleHi": "एनडीटीवी हिंदी: प्रथम चरण (14–15 दिसंबर) व द्वितीय चरण (21–22 दिसंबर) और अनुदान बनाम ऋण",
+    "issuingAuthority": "NDTV Hindi",
+    "sourceType": "news_report",
+    "url": "https://ndtv.in/",
+    "documentNumber": null,
+    "publishedAt": "2026-12-14",
+    "accessedAt": "2026-12-14",
+    "verificationStatus": "reported",
+    "notes": "Reports two offline registration phases (Dec 14–15 and Dec 21–22, 2026) and distinguishes ₹20,000 grant from ₹10 lakh repayable interest-free loan.",
+    "notesHi": "दो ऑफलाइन आवेदन चरणों (14–15 दिसंबर व 21–22 दिसंबर 2026) और ₹20,000 अनुदान तथा ₹10 लाख चुकाए जाने वाले ऋण के अंतर की रिपोर्ट।"
   },
   {
     "id": "livemint-dec-2026",
@@ -78,7 +162,7 @@
     "url": "https://www.livemint.com/",
     "documentNumber": null,
     "publishedAt": "2026-12-11",
-    "accessedAt": "2026-12-12",
+    "accessedAt": "2026-12-14",
     "verificationStatus": "reported",
     "notes": "Business news coverage separating direct seed grant instalments from bank-linked collateral-free business loans.",
     "notesHi": "व्यापारिक समाचार रिपोर्ट जो सीधी अनुदान किस्तों और बैंक-आधारित गारंटी-मुक्त ऋण को अलग-अलग स्पष्ट करती है।"
