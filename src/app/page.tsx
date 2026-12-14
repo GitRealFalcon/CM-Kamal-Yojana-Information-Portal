@@ -83,6 +83,13 @@ export default async function HomePage() {
                   <span>WhatsApp पर बात करें</span>
                 </a>
                 <Link
+                  href="/up-kamal-yojana/"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-[#0F2A44] shadow-sm transition-colors hover:bg-amber-50"
+                >
+                  <span>APPLY CM KAMAL YOJANA</span>
+                  <ArrowRight className="h-4 w-4 text-[#0F4C81]" aria-hidden="true" />
+                </Link>
+                <Link
                   href="/services/"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
                 >

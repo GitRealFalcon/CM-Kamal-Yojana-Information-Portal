@@ -114,6 +114,18 @@ export function CscHeader({ settings }: CscHeaderProps) {
         </div>
       </div>
 
+      {/* Prominent mobile-only quick access strip for APPLY CM KAMAL YOJANA */}
+      <div className="border-t border-amber-300 bg-[#FEF3C7] lg:hidden">
+        <div className="container-editorial py-2 flex items-center justify-center">
+          <Link
+            href="/up-kamal-yojana/"
+            className="inline-flex min-h-[36px] w-full items-center justify-center gap-2 rounded-lg bg-[#0F4C81] px-4 text-xs font-bold tracking-wide text-white shadow-sm hover:bg-[#0B3A63]"
+          >
+            <span>APPLY CM KAMAL YOJANA →</span>
+          </Link>
+        </div>
+      </div>
+
       {open ? (
         <nav aria-label="Mobile navigation" className="border-t border-slate-200 bg-white lg:hidden">
           <div className="container-editorial py-3 flex flex-col gap-1">
