@@ -132,7 +132,7 @@ export default async function UpKamalYojanaDataPage() {
             </p>
           </div>
 
-          {/* Safe Download Checklist & Official Online Form Buttons */}
+          {/* Online Form & Offline PDF Download Buttons */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href="https://cmkamal.up.gov.in/"
@@ -144,18 +144,22 @@ export default async function UpKamalYojanaDataPage() {
               <span>ऑनलाइन फॉर्म भरें (cmkamal.up.gov.in)</span>
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
-            <Link
-              href="/hi/documents/"
+            <a
+              href="/downloads/cm-kamal-yojana-form.pdf"
+              download="cm-kamal-yojana-form.pdf"
               className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl border-2 border-[#0F4C81] bg-[#EFF6FF] px-5 py-3 text-sm font-bold text-[#0F4C81] transition-colors hover:bg-blue-100"
             >
               <FileDown className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>दस्तावेज़ चेकलिस्ट PDF / प्रिंट करें</span>
-            </Link>
+              <span>ऑफलाइन PDF फॉर्म डाउनलोड करें (2.3 MB)</span>
+            </a>
           </div>
           <p className="text-xs text-slate-600">
-            <strong>महत्वपूर्ण नोट:</strong> इस स्वतंत्र वेबसाइट पर कोई नकली सरकारी आवेदन फॉर्म या अनौपचारिक PDF होस्ट नहीं किया जाता।
-            आधिकारिक PDF फॉर्म केवल <strong>cmkamal.up.gov.in</strong> या अपने नजदीकी ग्राम पंचायत सचिवालय, CSC या नगर निकाय केंद्र से ही प्राप्त करें।
-            ऊपर दिया गया बटन आपकी तैयारी के लिए प्रिंट करने योग्य दस्तावेज़ चेकलिस्ट खोलता है।
+            <strong>नोट:</strong> आवेदन जमा करने से पहले आवश्यक दस्तावेज़ों की{' '}
+            <Link href="/hi/documents/" className="font-semibold text-[#0F4C81] underline">
+              प्रिंट करने योग्य दस्तावेज़ चेकलिस्ट
+            </Link>{' '}
+            अवश्य देख लें और फॉर्म भरने से पहले विवरण की पुष्टि अपने ग्राम पंचायत सचिवालय, CSC या{' '}
+            <strong>cmkamal.up.gov.in</strong> से करें।
           </p>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

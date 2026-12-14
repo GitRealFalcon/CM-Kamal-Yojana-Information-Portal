@@ -44,6 +44,20 @@ export default function HindiDocumentsPage() {
           className="w-full max-w-2xl rounded-xl border border-[#E2E8F0] aspect-[4/3] object-cover"
         />
 
+        <div className="rounded-xl border border-[#0F4C81]/30 bg-[#EFF6FF] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-bold text-[#0F2A44]">सीएम कमल योजना ऑफलाइन आवेदन फॉर्म (PDF)</p>
+            <p className="text-xs text-[#475569]">आवेदन के लिए खाली PDF फॉर्म डाउनलोड करें (2.3 MB)।</p>
+          </div>
+          <a
+            href="/downloads/cm-kamal-yojana-form.pdf"
+            download="cm-kamal-yojana-form.pdf"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#0F4C81] px-5 text-sm font-semibold text-white hover:bg-[#0B3A63]"
+          >
+            PDF फॉर्म डाउनलोड करें
+          </a>
+        </div>
+
         <DocumentChecklist language="hi" />
       </div>
     </PortalShell>
