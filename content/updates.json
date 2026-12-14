@@ -1,14 +1,27 @@
 [
   {
+    "id": "upd-dec-14-portal-launch",
+    "title": "14 दिसंबर अपडेट: सीएम कमल योजना पोर्टल लॉन्च, आवेदन अभियान 22 दिसंबर तक",
+    "titleEn": "14 December Update: CM Kamal Yojana Portal Launched; Application Campaign Through 22 December",
+    "summary": "अमर उजाला की 14 दिसंबर की रिपोर्ट के अनुसार मुख्यमंत्री ने cmkamal.up.gov.in पोर्टल का शुभारंभ किया। आवेदन अभियान 14–22 दिसंबर तक बताया गया है। आवेदन अधिकृत पंचायत सहायक, CSC या नगर निकाय कर्मियों के माध्यम से भरवाने और अपलोड कराने की जानकारी दी गई है। आज तक की रिपोर्ट आवेदन 15 दिसंबर से शुरू बताती है; तारीख की पुष्टि आधिकारिक पोर्टल/अधिकृत केंद्र से करें।",
+    "summaryEn": "Amar Ujala reported on 14 December that the Chief Minister launched cmkamal.up.gov.in. The application campaign is reported for 14–22 December, with forms facilitated and uploaded by authorized Panchayat, CSC or urban local body staff. Aaj Tak reports applications starting 15 December; confirm the applicable date with the official portal or authorized centre.",
+    "publicationDate": "2026-12-14",
+    "sourceId": "amar-ujala-dec-14-portal-launch",
+    "sourceAuthority": "Amar Ujala (Lucknow Bureau); Aaj Tak",
+    "verificationStatus": "reported",
+    "articleSlugHi": "cm-kamal-yojana-portal-launch-apply-2026",
+    "articleSlugEn": "cm-kamal-yojana-portal-launch-apply-2026"
+  },
+  {
     "id": "upd-dec-12-portal-check",
-    "title": "अलग ऑनलाइन पोर्टल को लेकर सावधानी: अभी केवल आधिकारिक यूपी सरकार पोर्टल देखें",
-    "titleEn": "Online Portal Caution: Rely Only on Official UP Government Channels",
-    "summary": "12 दिसंबर 2026 तक योजना के लिए किसी अलग समर्पित ऑनलाइन आवेदन वेबसाइट की आधिकारिक पुष्टि नहीं हुई है। फर्जी वेबसाइटों पर आधार, बैंक विवरण या ओटीपी साझा न करें।",
-    "summaryEn": "As of 12 December 2026, no dedicated official online registration portal is confirmed. Do not share Aadhaar, bank details, or OTP on third-party sites.",
+    "title": "पुराना अपडेट: पोर्टल लॉन्च से पहले की स्थिति (12 दिसंबर)",
+    "titleEn": "Superseded Update: Pre-launch status (12 December)",
+    "summary": "यह 12 दिसंबर की स्थिति थी। 14 दिसंबर 2026 को सीएम कमल योजना पोर्टल लॉन्च होने की रिपोर्ट प्रकाशित हुई; नवीनतम जानकारी नीचे देखें।",
+    "summaryEn": "This reflected the position on 12 December. Reports published on 14 December state that the CM Kamal Yojana portal has been launched; see the latest update below.",
     "publicationDate": "2026-12-12",
     "sourceId": "up-gov-portal",
     "sourceAuthority": "Independent Verification Check (up.gov.in)",
-    "verificationStatus": "verified",
+    "verificationStatus": "outdated",
     "articleSlugHi": "farzi-website-se-bachav",
     "articleSlugEn": "avoid-fake-websites-fraud-guide"
   },
